@@ -270,13 +270,13 @@ import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from
 
 // -- Config --
 const firebaseConfig = {
-    apiKey: "AIzaSyDGtdOWlC2kFNjjKXsebOjchOdxK-thwX8",
-    authDomain: "shwaloka-vandana.firebaseapp.com",
-    databaseURL: "https://shwaloka-vandana-default-rtdb.firebaseio.com",
-    projectId: "shwaloka-vandana",
-    storageBucket: "shwaloka-vandana.firebasestorage.app",
-    messagingSenderId: "96798459834",
-    appId: "1:96798459834:web:f348541dc3367209fe3f83"
+    apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
+    authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
+    databaseURL: import.meta.env.VITE_FIREBASE_DATABASE_URL,
+    projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID,
+    storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET,
+    messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID,
+    appId: import.meta.env.VITE_FIREBASE_APP_ID
 };
 
 // Initialize Firebase
