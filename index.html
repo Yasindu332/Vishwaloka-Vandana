@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vishwaloka Vandana | Spiritual Journeys</title>
+    <meta name="description" content="Premium pilgrimage services offering transformative spiritual journeys.">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,400;0,600;0,800;1,400&family=Noto+Sans+Sinhala:wght@300;400;600;800&display=swap"
+        rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            gold: '#D4AF37', // Metallic Gold
+                            goldLight: '#F5E6C4',
+                            maroon: '#590000', // Deepest Maroon
+                            maroonLight: '#800000',
+                            bg: '#F8F5F2', // Soft Cream
+                            dark: '#0f0f0f',
+                            accent: '#FF4D00' // Spiritual Orange/Saffron pop
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Outfit', 'Noto Sans Sinhala', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    borderRadius: {
+                        '4xl': '2.5rem',
+                        '5xl': '3.5rem'
+                    },
+                    boxShadow: {
+                        'glow': '0 0 40px -10px rgba(212, 175, 55, 0.5)',
+                        'card': '0 20px 40px -15px rgba(0, 0, 0, 0.1)'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Smooth Scrolling & Custom Scrollbar */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #D4AF37;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #b8962e;
+        }
+
+        /* Glassmorphism */
+        .glass {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .glass-dark {
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Text Gradients */
+        .text-gradient {
+            background: linear-gradient(to right, #590000, #D4AF37);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .gold-gradient {
+            background: linear-gradient(135deg, #D4AF37, #F5E6C4, #D4AF37);
+            background-size: 200% 200%;
+            animation: shine 4s linear infinite;
+        }
+
+        @keyframes shine {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        /* Hero Image Mask */
+        .hero-mask {
+            mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
+            -webkit-mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
+        }
+
+        /* Floating Animation */
+        .float {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-20px);
+            }
+
+            100% {
+                transform: translateY(0px);
+            }
+        }
+    /* Sinhala Font Support */
+        body.sinhala {
+            font-family: 'Noto Sans Sinhala', 'Inter', sans-serif;
+        }
+
+        .font-sinhala {
+            font-family: 'Noto Sans Sinhala', sans-serif;
+        }
+    </style>
+</head>
+
+<body class="bg-brand-bg text-brand-dark selection:bg-brand-gold selection:text-brand-maroon overflow-x-hidden">
+
+    <!-- Navbar (Floating Pill) -->
+    <div class="fixed top-6 left-0 right-0 z-50 flex justify-center px-4">
+        <nav
+            class="glass rounded-full px-6 py-3 shadow-xl flex items-center gap-8 md:gap-12 transition-all duration-300 hover:scale-[1.02]">
+            <!-- Links Left -->
+            <div class="hidden md:flex gap-8 text-sm font-semibold tracking-wide text-brand-maroon">
+                <a href="#home" class="hover:text-brand-gold transition-colors" data-key="nav_overview">Home</a>
+                <a href="#tours" class="hover:text-brand-gold transition-colors" data-key="nav_tours">Tours</a>
+            </div>
+
+            <!-- Logo Center -->
+            <a href="#" class="relative -my-2 transform hover:rotate-180 transition-transform duration-700">
+                <img src="logo.svg" alt="Vishwaloka Vandana" class="h-16 w-16 object-contain drop-shadow-lg">
+            </a>
+
+            <!-- Links Right -->
+            <div class="hidden md:flex gap-8 text-sm font-semibold tracking-wide text-brand-maroon">
+                <a href="#gallery" class="hover:text-brand-gold transition-colors" data-key="nav_gallery">Gallery</a>
+                <a href="#contact" class="hover:text-brand-gold transition-colors" data-key="nav_contact">Contact</a>
+            </div>
+
+            <!-- Mobile Menu Toggle -->
+            <button onclick="document.getElementById('mobile-menu').classList.toggle('translate-x-full')"
+                class="md:hidden text-brand-maroon">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+            </button>
+        </nav>
+    </div>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu"
+        class="fixed inset-0 z-50 bg-brand-maroon text-white flex flex-col items-center justify-center space-y-8 transform translate-x-full transition-transform duration-500 rounded-l-4xl shadow-2xl">
+        <button onclick="document.getElementById('mobile-menu').classList.toggle('translate-x-full')"
+            class="absolute top-8 right-8 text-white/50 hover:text-white">
+            <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+        </button>
+        <a href="#home" class="text-3xl font-serif"
+            onclick="document.getElementById('mobile-menu').classList.add('translate-x-full')">Home</a>
+        <a href="#tours" class="text-3xl font-serif"
+            onclick="document.getElementById('mobile-menu').classList.add('translate-x-full')">Tours</a>
+        <a href="#gallery" class="text-3xl font-serif"
+            onclick="document.getElementById('mobile-menu').classList.add('translate-x-full')">Gallery</a>
+        <a href="#contact" class="text-3xl font-serif"
+            onclick="document.getElementById('mobile-menu').classList.add('translate-x-full')">Contact</a>
+        <button onclick="toggleLanguage()"
+            class="mt-8 px-8 py-3 rounded-full border border-brand-gold text-brand-gold font-bold tracking-widest uppercase">
+            Switch Language
+        </button>
+    </div>
+
+    <!-- Hero Section -->
+    <header id="home"
+        class="relative min-h-screen flex flex-col items-center justify-center pt-24 px-4 overflow-hidden">
+        <!-- Background Blob Animations -->
+        <div
+            class="absolute top-0 left-0 w-[500px] h-[500px] bg-brand-gold/20 rounded-full blur-[100px] -translate-x-1/2 -translate-y-1/2 animate-pulse">
+        </div>
+        <div
+            class="absolute bottom-0 right-0 w-[600px] h-[600px] bg-brand-maroon/10 rounded-full blur-[120px] translate-x-1/3 translate-y-1/3">
+        </div>
+
+        <div class="relative z-10 text-center max-w-5xl mx-auto" data-aos="fade-up" data-aos-duration="1200">
+
+            <h1 class="text-5xl md:text-8xl lg:text-9xl font-serif font-bold leading-tight mb-6 md:mb-8 text-brand-maroon"
+                data-key="page_title">
+                Vishwaloka <br />
+                <span
+                    class="text-transparent bg-clip-text bg-gradient-to-r from-brand-gold to-yellow-600">Vandana</span>
+            </h1>
+            <p class="text-lg md:text-2xl text-gray-600 font-light max-w-2xl mx-auto mb-10 md:mb-12 leading-relaxed px-4"
+                data-key="hero_subtitle">
+                Journey beyond the physical. Experience the divine with comfort, guidance, and peace of mind.
+            </p>
+
+            <div class="flex flex-col sm:flex-row gap-6 justify-center items-center">
+                <a href="#tours"
+                    class="group relative px-10 py-5 rounded-full bg-brand-maroon text-white font-bold tracking-widest uppercase overflow-hidden shadow-glow hover:shadow-xl transition-all hover:-translate-y-1">
+                    <span class="relative z-10" data-key="view_tours">Find Procession</span>
+                    <div
+                        class="absolute inset-0 bg-brand-gold transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-500">
+                    </div>
+                </a>
+                <button onclick="toggleLanguage()"
+                    class="flex items-center gap-2 text-brand-maroon font-bold text-sm tracking-widest hover:text-brand-gold transition-colors">
+                    <span id="current-lang-display">EN</span>
+                    <div class="w-8 h-8 rounded-full border border-brand-maroon/20 flex items-center justify-center">
+                        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7">
+                            </path>
+                        </svg>
+                    </div>
+                </button>
+            </div>
+        </div>
+
+        <!-- Hero Image -->
+        <div class="mt-16 w-full max-w-6xl mx-auto relative group cursor-pointer"
+            onclick="window.location.href='#tours'">
+            <div
+                class="absolute inset-0 bg-brand-gold/20 rounded-4xl md:rounded-5xl transform rotate-1 group-hover:rotate-2 transition-transform duration-500">
+            </div>
+            <div
+                class="absolute inset-0 bg-brand-maroon/10 rounded-4xl md:rounded-5xl transform -rotate-1 group-hover:-rotate-2 transition-transform duration-500">
+            </div>
+            <img src="image.jpg" alt="Pilgrimage"
+                class="relative rounded-4xl md:rounded-5xl shadow-2xl w-full h-[400px] md:h-[600px] object-cover hero-mask transform group-hover:scale-[1.01] transition-transform duration-700">
+
+
+        </div>
+    </header>
+
+    <!-- Services Strip -->
+    <div class="py-12 bg-white border-y border-brand-maroon/5 relative overflow-hidden">
+        <div class="absolute inset-0 bg-brand-bg opacity-50"></div>
+        <div
+            class="max-w-7xl mx-auto px-4 relative z-10 grid grid-cols-1 md:grid-cols-3 gap-8 text-center divide-y md:divide-y-0 md:divide-x divide-brand-maroon/10">
+            <div class="p-4" data-aos="fade-up" data-aos-delay="0">
+                <span class="text-4xl mb-4 block">🧘‍♂️</span>
+                <h3 class="font-serif font-bold text-xl text-brand-maroon mb-2" data-key="service_mindful">Mindful
+                    Travel</h3>
+                <p class="text-sm text-gray-500" data-key="service_mindful_desc">Guided meditation & reflection</p>
+            </div>
+            <div class="p-4" data-aos="fade-up" data-aos-delay="100">
+                <span class="text-4xl mb-4 block">⭐️</span>
+                <h3 class="font-serif font-bold text-xl text-brand-maroon mb-2" data-key="service_luxury">Premium
+                    Comfort</h3>
+                <p class="text-sm text-gray-500" data-key="service_luxury_desc">Best-in-class accommodations</p>
+            </div>
+            <div class="p-4" data-aos="fade-up" data-aos-delay="200">
+                <span class="text-4xl mb-4 block">🤝</span>
+                <h3 class="font-serif font-bold text-xl text-brand-maroon mb-2" data-key="service_guidance">Trusted
+                    Guides</h3>
+                <p class="text-sm text-gray-500" data-key="service_guidance_desc">Experts with local knowledge</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tours Section -->
+    <section id="tours" class="py-24 bg-brand-bg relative">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
+                <div>
+                    <h2 class="text-5xl md:text-7xl font-serif font-bold text-brand-maroon mb-4"
+                        data-key="section_tours">Sacred <br /><span class="text-brand-gold italic">Journeys</span></h2>
+                    <p class="text-gray-500 max-w-md">Our carefully curated pilgrimage packages designed to provide you
+                        with the most fulfilling spiritual experience.</p>
+                </div>
+                <div>
+                    <a href="#contact"
+                        class="inline-flex items-center justify-center w-16 h-16 rounded-full border border-brand-maroon/20 hover:bg-brand-maroon hover:text-white transition-all transform hover:rotate-45">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            <div id="tours-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Loaded via JS -->
+                <div class="col-span-full h-96 flex items-center justify-center">
+                    <div class="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-brand-gold"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="py-24 bg-brand-maroon text-white rounded-t-[4rem] relative mt-12 overflow-hidden">
+        <!-- Decoration -->
+        <div
+            class="absolute top-0 right-0 w-[800px] h-[800px] bg-gradient-to-br from-brand-maroonLight to-brand-maroon rounded-full blur-3xl opacity-50 -translate-y-1/2 translate-x-1/2">
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 relative z-10">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-5xl md:text-7xl font-serif font-bold mb-6" data-key="our_gallery">Visual Chronicle</h2>
+                <div class="w-24 h-1 bg-brand-gold mx-auto"></div>
+            </div>
+
+            <div id="gallery-container" class="columns-1 md:columns-2 lg:columns-4 gap-6 space-y-6">
+                <!-- Loaded via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Footer -->
+    <section id="contact" class="py-24 bg-white">
+        <div class="max-w-5xl mx-auto px-4 text-center">
+            <div class="bg-brand-bg rounded-[3rem] p-8 md:p-16 shadow-2xl relative overflow-hidden group">
+                <div
+                    class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-brand-maroon via-brand-gold to-brand-maroon">
+                </div>
+
+                <h2 class="text-4xl md:text-6xl font-serif font-bold text-brand-maroon mb-6"
+                    data-key="contact_us_title">Begin Your Journey</h2>
+                <p class="text-gray-600 text-lg mb-10 max-w-2xl mx-auto" data-key="contact_consultation">
+                    Ready to embark on a spiritual pilgrimage? Connect with us directly to plan your sacred travel.
+                </p>
+
+                <div class="flex flex-col md:flex-row gap-6 justify-center">
+                    <a href="https://wa.me/94773434351" target="_blank"
+                        class="px-10 py-5 rounded-2xl bg-[#25D366] text-white font-bold text-lg hover:shadow-lg hover:shadow-green-200 hover:-translate-y-1 transition-all flex items-center justify-center gap-3">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                            <path
+                                d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.008-.57-.008-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z" />
+                        </svg>
+                        WhatsApp
+                    </a>
+                    <a href="tel:+94773434351"
+                        class="px-10 py-5 rounded-2xl bg-white border border-brand-maroon/10 text-brand-maroon font-bold text-lg hover:shadow-lg hover:-translate-y-1 transition-all flex items-center justify-center gap-3">
+                        <span>📞</span> Call Us
+                    </a>
+                </div>
+            </div>
+
+    <!-- Simple Footer -->
+            <div class="mt-16 text-gray-400 text-sm flex flex-col md:flex-row justify-center items-center gap-4">
+                <p data-key="footer_copyright">© 2024 Vishwaloka Vandana. <br class="md:hidden">All rights reserved.</p>
+                <div class="hidden md:block w-1 h-1 bg-gray-300 rounded-full"></div>
+                <a href="admin.html" class="hover:text-brand-maroon transition-colors" data-key="footer_admin">Admin Login</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Modal -->
+    <div id="booking-modal" class="fixed inset-0 z-[60] hidden">
+        <!-- Backdrop -->
+        <div class="absolute inset-0 bg-black/60 backdrop-blur-sm transition-opacity" onclick="closeBookingModal()"></div>
+        
+        <!-- Modal Content -->
+        <div class="relative min-h-screen flex items-center justify-center p-4">
+            <div class="bg-white rounded-[2.5rem] shadow-2xl w-full max-w-lg overflow-hidden transform transition-all scale-95 opacity-0" id="modal-panel">
+                
+                <!-- Header -->
+                <div class="bg-brand-maroon p-6 text-white flex justify-between items-center">
+                    <div>
+                        <h3 class="text-2xl font-serif font-bold" data-key="booking_title">Book Your Journey</h3>
+                        <p class="text-brand-gold text-sm mt-1" id="modal-tour-title">Selected Tour</p>
+                    </div>
+                    <button onclick="closeBookingModal()" class="p-2 hover:bg-white/10 rounded-full transition-colors">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                    </button>
+                </div>
+
+                <!-- Form -->
+                <div class="p-6 md:p-8 max-h-[80vh] overflow-y-auto">
+                    <form id="booking-form" class="space-y-4">
+                        <input type="hidden" id="selected-tour-name">
+                        
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-1" data-key="label_name">Full Name</label>
+                            <input type="text" id="cust-name" required class="w-full rounded-xl border-gray-200 border bg-gray-50 px-4 py-3 focus:border-brand-maroon focus:ring-brand-maroon outline-none transition-all">
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-bold text-gray-700 mb-1" data-key="label_age">Age</label>
+                                <input type="number" id="cust-age" required class="w-full rounded-xl border-gray-200 border bg-gray-50 px-4 py-3 focus:border-brand-maroon focus:ring-brand-maroon outline-none transition-all">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-bold text-gray-700 mb-1" data-key="label_gender">Gender</label>
+                                <select id="cust-gender" class="w-full rounded-xl border-gray-200 border bg-gray-50 px-4 py-3 focus:border-brand-maroon focus:ring-brand-maroon outline-none transition-all">
+                                    <option value="Male" data-key="gender_male">Male</option>
+                                    <option value="Female" data-key="gender_female">Female</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-1" data-key="label_phone">Phone Number</label>
+                            <input type="tel" id="cust-phone" required class="w-full rounded-xl border-gray-200 border bg-gray-50 px-4 py-3 focus:border-brand-maroon focus:ring-brand-maroon outline-none transition-all">
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-1" data-key="label_passport">Do you have a Passport?</label>
+                            <div class="flex gap-6 mt-2">
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input type="radio" name="passport" value="Yes" class="w-5 h-5 text-brand-maroon focus:ring-brand-maroon" checked>
+                                    <span class="text-gray-600" data-key="label_yes">Yes</span>
+                                </label>
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input type="radio" name="passport" value="No" class="w-5 h-5 text-brand-maroon focus:ring-brand-maroon">
+                                    <span class="text-gray-600" data-key="label_no">No</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-1" data-key="label_nic">ID Number (NIC)</label>
+                            <input type="text" id="cust-nic" required class="w-full rounded-xl border-gray-200 border bg-gray-50 px-4 py-3 focus:border-brand-maroon focus:ring-brand-maroon outline-none transition-all">
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-1" data-key="label_dob">Birthday</label>
+                            <input type="date" id="cust-dob" required class="w-full rounded-xl border-gray-200 border bg-gray-50 px-4 py-3 focus:border-brand-maroon focus:ring-brand-maroon outline-none transition-all">
+                        </div>
+
+                        <button type="submit" class="w-full py-4 mt-4 bg-brand-maroon text-white font-bold rounded-xl shadow-lg hover:shadow-xl hover:bg-red-900 transition-all transform hover:-translate-y-1" data-key="btn_proceed">
+                            Proceed to WhatsApp
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Album Modal -->
+    <div id="album-modal" class="fixed inset-0 z-[70] hidden">
+        <div class="absolute inset-0 bg-black/95 backdrop-blur-xl transition-opacity" onclick="closeAlbumModal()"></div>
+        <div class="relative w-full h-full flex flex-col p-4 md:p-8 z-10 pointer-events-none">
+            
+            <div class="flex justify-between items-center text-white mb-6 pointer-events-auto max-w-7xl mx-auto w-full">
+                <div>
+                     <h3 id="modal-album-title" class="text-3xl font-serif font-bold text-brand-gold">Album</h3>
+                     <p class="text-gray-400 text-sm">Scroll to view all</p>
+                </div>
+                <button onclick="closeAlbumModal()" class="group p-2 bg-white/10 hover:bg-white/20 rounded-full transition-colors border border-white/10">
+                    <svg class="w-8 h-8 text-white group-hover:rotate-90 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+            
+            <!-- Gallery Grid -->
+            <div class="flex-1 overflow-y-auto custom-scrollbar pointer-events-auto w-full">
+                <div class="max-w-7xl mx-auto">
+                    <div id="modal-album-grid" class="columns-1 md:columns-2 lg:columns-3 xl:columns-4 gap-6 space-y-6 pb-20">
+                        <!-- Images -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox-modal" class="fixed inset-0 z-[80] hidden" role="dialog" aria-modal="true">
+        <div class="absolute inset-0 bg-black/95 backdrop-blur-xl" onclick="closeLightbox()"></div>
+        <div class="relative w-full h-full flex items-center justify-center p-4">
+            
+            <!-- Close Button -->
+            <button onclick="closeLightbox()" class="absolute top-4 right-4 md:top-6 md:right-6 z-[90] p-3 bg-white/10 hover:bg-white/20 rounded-full text-white transition-all transform hover:rotate-90">
+                <svg class="w-6 h-6 md:w-8 md:h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+
+            <!-- Nav Buttons -->
+            <button onclick="navLightbox(-1)" class="absolute left-2 md:left-8 z-[90] p-3 md:p-4 bg-white/10 hover:bg-brand-gold/20 text-white hover:text-brand-gold rounded-full transition-all group">
+                <svg class="w-6 h-6 md:w-8 md:h-8 transform group-hover:-translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+            </button>
+            <button onclick="navLightbox(1)" class="absolute right-2 md:right-8 z-[90] p-3 md:p-4 bg-white/10 hover:bg-brand-gold/20 text-white hover:text-brand-gold rounded-full transition-all group">
+                <svg class="w-6 h-6 md:w-8 md:h-8 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+            </button>
+
+            <img id="lightbox-image" src="" class="max-w-full max-h-[85vh] object-contain rounded-lg shadow-2xl transform transition-transform duration-300 scale-95 opacity-0" onclick="event.stopPropagation()">
+            
+            <!-- Counter -->
+            <div class="absolute bottom-6 left-1/2 transform -translate-x-1/2 text-white/50 text-sm font-medium tracking-widest uppercase">
+                <span id="lightbox-counter">1 / 1</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import { getFirestore, collection, getDocs, orderBy, query } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+// Firebase Configuration directly here to avoid module loading issues
+const firebaseConfig = {
+    apiKey: "AIzaSyDGtdOWlC2kFNjjKXsebOjchOdxK-thwX8",
+    authDomain: "shwaloka-vandana.firebaseapp.com",
+    databaseURL: "https://shwaloka-vandana-default-rtdb.firebaseio.com",
+    projectId: "shwaloka-vandana",
+    storageBucket: "shwaloka-vandana.firebasestorage.app",
+    messagingSenderId: "96798459834",
+    appId: "1:96798459834:web:f348541dc3367209fe3f83"
+};
+
+// Initialize Firebase
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+// Base64 Fallback Image (User Provided)
+const fallbackImage = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBwkQCAoJCAoLCQkICA0IDhAICA8KCwkLIB0iIiAdHx8kKDQsJCYxJx8fLT0tMTU3Ojo6Iys/RD84QzQ5OjcBCgoKDg0OGRAQGi0hHx8rLS0rLS0vLS0tLSsrKys3KysrLTctKy03NzcrLTc3MDcrNzQ3Nzc3My03LTAtLS03K//AABEIAKYA+gMBIgACEQEDEQH/xAAbAAACAgMBAAAAAAAAAAAAAAABAgQFAAMGB//EAD0QAAIBAwMCBAQDBQcDBQAAAAECAwAEEQUSIRMxBiJBURQyYXEjQpEVM1KBoQcWcrHB0fBiguFDU1Vjkv/EABoBAAIDAQEAAAAAAAAAAAAAAAADAQIEBQb/xAApEQACAwACAgIBAwQDAAAAAAAAAQIDERIhBDEiQRMyYZEFcYHwIzNR/9oADAMBAAIRAxEAPwDZJrsb2o07RZhZC64llZgZbeXPJA96sdKs9HEHwslxNrGpXcotzJqExmUJjPK+grzzT5Le3uTPbAzkEs0Ycrtkz/lV9pV4g+JmigjsY7mdZ2DA4D+4rlvynBbJ+vQiPFM6i70u3gkeDSrV1mlkV2WGJVihQfX0q3tF3tPZT4b4hYpnyN+V9s15frU0k+oAXF/PNayuLhoeo0Vu7e2BXoun+IYJnb4VFilto1DR7fJ062+PbXN8m/8AAX2c30a7uRhqot5Ylt7i2AntZIBsW5g/Mprph249QD9q5641GC6vLJI0KPHcb45QQVYD5lroWro0tPWnphks9kSbT1muESZytu67WwwBU1ottHjhnnMErlJFCAMd+xgeCKsKFM/GuXIa/Il+PgIj5BB4dTtYD0NGo8iuLlZVG5HHTfH5T71vNWTFSiljRhpTRpTViphpTRoUAKaFE0pqSBTQomlNAANKaalNSAKU01A0EiGgaY0poAWso0DQAtKaagaAFNA01KaCRaFMaFAHmmmw2hkmaaSOE28JdS/Jc+wqZb9GSJLZ2YMsisWlHlAzVprPhuzSWLVbm6Sb4qcD4dYwhbPtW+3SwUahHJa/AmbEduZ03hq8pKtTSjvaN6XTbIuprpnSlijMfUtnVnkTDFftWeG5ZX+fdBFKrqpjADlqqNR8PdK2aT4qJp3vQCqRlQYver5FuXtoP2RG13cxAMUtU6jEe/0pF0fxqMI9v/fZCWkZdRuI4Ircrtktr15onU4JruPDt/czqk0w2qUZHH/2iq7SPC16Ejl1aOG2kjvFusdcXE3+Egcf1q4uLmKKzulspMSxlp8NEVI/ke9dfwa7IfKT/wAFLKpZvEtDS1yVh4i1R7q10426NeXsm5OsywpJF9/oK7mHS5hGPiJ4+p3PSibZXRh5MJehMfHnL0iHQNa728sYZujNeRrIU6g3RsoK/enRlZN8bK6HjMbhwDTVJP0ROiyHckCgaNLVhQKBo0tSADQNE0tAANLRoGpAU0DRNA0ACgaNA0ALQpjS0ALQNNQoJFpTTUDUgLQomsoASso0KgDy7Ur64+Ign7FcyIu7eI1rUmoXMgU3EzyLDKZtsh431Z6HbQ3F4y6o/wAO6xSSIGBgDmrtdF0dtLOpxydFxcxpgnOxR34rzVdDcN36NfP6KLTtT8532gu7idltkRA7SSP2GBXquj2sGnWRtIAoLkyzSNbtBLcT+pyfQdgMcCuS8HaZZwT/ALbuXlnd55xaLFNDbhrbG3qYYgnPOMY/nV3qeq28pIjE8IK48wSVB9MH/etPjUcPk/Z0PGrxcpEi71g5JS4zk/8AqKHU1F/bHnJljUOPzI2SD/qKqSAef6qK1N6KcYYhQc7QDW3o062XkGswJKtxb2ls11CriNrkttt5CMZH/irfU/E8i9MMi7JI1bMJIHU9q5oaOwcdSTyrtLYT5k9xWaiXS0+GmGQJg8THujeq/wDPaqfH6KumUXyijTcz207yMwkjmbzRlXDRH6EHt/Kjps00M6mIlSGKMpyA/wBDVGj8+XkcY5+tXOllnmijY5dpEXPckZpsZaMtr1dnao4ZFcDG9Q2D3Wga2PjJxwBxWs1qXo83NJSeehTSmmpTVihhpTRoGgBaBomgfWgAUppqBoAWhTUtBIDQNE0KkBTQomhQADSmmNCgBaBpqFAC0KahQB59/eGM2tvYaxCLyKBngDyNtuIxny4PuBx+ma2abNpEEzNqlzc3GkCcDoWkJ6qzEZ2v/Xsf0rVp/htLmOcT3U0V9C5Se2eydLi1mxx5MHjHqKjL8Vb30bLPb9eZA7fBuj9NxwfL+U9jXn7niTkbszvDqbnVbWe7K2fVjigYxQpNuTp2oUbVwflxg8VuVj6n9FBFUEiyrNFMJVkE8YkVrqTOT6kk+vf9a6nTRZSDYL22EzLkAzx9MH6nOKnxvIU0bvHnsMf0RCo+nP8ACdprfp8ExlMkdubuONSWUnaFNbL60li4uBEgDI....";
+
+// Translations
+const translations = {
+    en: {
+        // Header & Navigation
+        logo_main: 'Vishwaloka Vandana',
+        logo_sub: 'Sacred Pilgrimage Services',
+        nav_overview: 'Overview',
+        nav_history: 'History',
+        nav_services: 'Services',
+        nav_tours: 'Tours',
+        nav_gallery: 'Gallery',
+        nav_contact: 'Contact',
+        switch_lang: 'Switch Language',
+
+        // Table of Contents
+        toc_title: 'Contents',
+        toc_1: '1 Overview',
+        toc_2: '2 History',
+        toc_3: '3 Services',
+        toc_3_1: '3.1 Mindful Travel',
+        toc_3_2: '3.2 Accommodations',
+        toc_3_3: '3.3 Expert Guidance',
+        toc_4: '4 Pilgrimage Tours',
+        toc_5: '5 Gallery',
+        toc_6: '6 Contact Information',
+        toc_7: '7 References',
+
+        // Page Header
+        page_title: 'Vishwaloka Vandana',
+        page_subtitle: 'From the Encyclopedia of Sacred Pilgrimages',
+        hatnote: 'For other uses of spiritual journey services, see Pilgrimage Services.',
+
+        // Infobox
+        infobox_title: 'Vishwaloka Vandana',
+        info_type: 'Type',
+        info_type_val: 'Pilgrimage Service',
+        info_founded: 'Founded',
+        info_hq: 'Headquarters',
+        info_hq_val: 'Sri Lanka',
+        info_services: 'Services',
+        info_services_val: 'Sacred Tours, Spiritual Guidance',
+        info_phone: 'Phone',
+        info_email: 'Email',
+        info_whatsapp: 'WhatsApp',
+
+        // Sections
+        section_overview: 'Overview',
+        section_history: 'History',
+        section_services: 'Services',
+        section_tours: 'Pilgrimage Tours',
+        section_gallery: 'Gallery',
+        section_contact: 'Contact Information',
+        section_references: 'References',
+        section_see_also: 'See Also',
+
+        // Overview Section
+        overview_p1: '<strong>Vishwaloka Vandana</strong> (Sinhala: විශ්වලෝක වන්දනා) is a premium pilgrimage service organization specializing in curated spiritual journeys across sacred destinations. Established with the mission to provide transformative travel experiences, the organization combines traditional pilgrimage practices with modern comfort and professional service standards.',
+        overview_p2: 'The organization focuses on creating meaningful spiritual experiences through carefully planned itineraries that balance meditation, cultural immersion, and personal reflection. Each journey is designed to resonate with the spiritual aspirations of travelers while ensuring their physical comfort and safety.',
+        overview_p3: 'With over a decade of experience, Vishwaloka Vandana has established itself as a trusted name in the pilgrimage service industry, known for its attention to detail, cultural sensitivity, and commitment to providing authentic spiritual experiences. The organization serves both individual travelers and groups, offering customized itineraries tailored to specific spiritual needs and preferences.',
+
+        // Notice Box
+        notice_title: 'Note:',
+        notice_text: 'All pilgrimage tours are conducted with respect to local customs, religious protocols, and environmental conservation principles.',
+
+        // History Section
+        history_p1: 'Vishwaloka Vandana was founded in 2014 with a vision to make sacred pilgrimages accessible to devotees seeking authentic spiritual experiences. The organization emerged from the recognition that modern pilgrims desired both spiritual authenticity and contemporary comfort in their sacred journeys.',
+        history_p2: 'Over the past decade, the organization has grown from conducting small group tours to becoming a recognized name in the pilgrimage service industry. The founders recognized a gap in the market for pilgrimage services that combined spiritual authenticity with professional organization and comfort. This insight led to the development of a unique service model that has since been adopted by similar organizations in the region.',
+        history_p3: 'Throughout its history, Vishwaloka Vandana has maintained its core values of spiritual integrity, cultural respect, and service excellence. The organization has expanded its offerings to include destinations across South Asia and beyond, while maintaining the personalized attention and spiritual focus that defined its early years.',
+
+        // Services Section
+        services_intro: 'Vishwaloka Vandana offers a comprehensive range of services designed to facilitate meaningful spiritual journeys. The organization\'s service philosophy centers on three core pillars:',
+        service_mindful: 'Mindful Travel',
+        service_luxury: 'Luxury Accommodations',
+        service_guidance: 'Expert Guidance',
+        mindful_p1: 'The organization designs itineraries specifically for meditation and spiritual growth. Each tour includes designated periods for personal reflection, guided meditation sessions, and opportunities for spiritual practices at sacred sites. The pacing of tours is deliberately measured to allow for deep engagement with each location rather than superficial visits.',
+        mindful_p2: 'Experienced spiritual guides accompany each journey, providing context and facilitating meaningful engagement with sacred spaces. Tours incorporate traditional practices such as circumambulation, offering ceremonies, and contemplative walks, allowing participants to connect deeply with the spiritual significance of each destination.',
+        luxury_p1: 'Understanding that physical comfort supports spiritual practice, Vishwaloka Vandana selects premium accommodations for all tours. Hotels and guesthouses are carefully vetted for cleanliness, comfort, and proximity to pilgrimage sites. Special dietary requirements are accommodated, and all lodging meets high standards of safety and hygiene.',
+        luxury_p2: 'The organization prioritizes accommodations that offer peaceful environments conducive to rest and reflection. Many selected properties feature meditation spaces, gardens, and quiet areas where pilgrims can continue their spiritual practices in comfort and privacy.',
+        guidance_p1: 'With over a decade of experience in organizing pilgrimages, the organization provides knowledgeable guides who are well-versed in the historical, cultural, and spiritual significance of each destination. Guides facilitate meaningful engagement with local communities and religious practices while ensuring group safety and cohesion.',
+        guidance_p2: 'The guide team includes scholars, practitioners, and cultural experts who bring depth and authenticity to each journey. Their expertise ensures that pilgrims gain not only surface-level knowledge but deep understanding of the traditions, histories, and spiritual practices associated with each sacred site.',
+
+        // Tours Section
+        tours_intro: 'Vishwaloka Vandana offers a variety of pilgrimage tours to sacred destinations across South Asia and beyond. Tours are categorized by destination, duration, and spiritual focus. The following showcases current tour offerings:',
+        tours_note: 'Note: Tour schedules and availability are subject to change. Please contact the organization directly for the most current information and booking inquiries.',
+        loading_tours: 'Loading tour information...',
+
+        // Gallery Section
+        gallery_intro: 'The following images document various pilgrimage tours and sacred sites visited through Vishwaloka Vandana\'s services. These photographs capture the spiritual essence and cultural richness of the journeys undertaken by pilgrims.',
+        loading_gallery: 'Loading gallery...',
+
+        // Contact Section
+        contact_intro: 'Prospective pilgrims and interested parties can reach Vishwaloka Vandana through the following channels:',
+        contact_phone: 'Phone:',
+        contact_email: 'Email:',
+        contact_whatsapp: 'WhatsApp:',
+        contact_hours: 'The organization maintains regular business hours and typically responds to inquiries within 24 hours. For urgent matters, WhatsApp communication is recommended as it provides the fastest response time.',
+        contact_consultation: 'Free consultations are available for those interested in planning a pilgrimage. The team can provide detailed information about destinations, itineraries, costs, and special requirements to help you plan your ideal spiritual journey.',
+
+        // References
+        ref_1: 'Vishwaloka Vandana Official Documentation (2024). "Mission and Vision Statement".',
+        ref_2: 'Journal of Pilgrimage Studies (2023). "Modern Pilgrimage Services in South Asia".',
+        ref_3: 'Travel & Spirituality Magazine (2022). "The Rise of Professional Pilgrimage Organizations".',
+        ref_4: 'Sri Lankan Tourism Board (2024). "Registered Pilgrimage Service Providers".',
+
+        // See Also
+        see_1: 'Pilgrimage',
+        see_2: 'Sacred Sites of Sri Lanka',
+        see_3: 'Buddhist Pilgrimage',
+        see_4: 'Spiritual Tourism',
+        see_5: 'Religious Travel',
+
+        // Footer
+        footer_edited: 'This page was last edited on 29 December 2024, at 09:52 (UTC).',
+        footer_license: 'Content is available under',
+        footer_license2: 'unless otherwise noted.',
+        footer_rights: 'All rights reserved.',
+        footer_privacy: 'Privacy Policy',
+        footer_terms: 'Terms of Service',
+
+        // Tour Card
+        book_now: 'Inquire via WhatsApp',
+
+        // Footer & Modal
+        footer_copyright: '© 2024 Vishwaloka Vandana. All rights reserved.',
+        footer_admin: 'Admin Login',
+        booking_title: 'Book Your Journey',
+        label_name: 'Full Name',
+        label_age: 'Age',
+        label_gender: 'Gender',
+        gender_male: 'Male',
+        gender_female: 'Female',
+        label_phone: 'Phone Number',
+        label_passport: 'Do you have a Passport?',
+        label_yes: 'Yes',
+        label_no: 'No',
+        label_nic: 'ID Number (NIC)',
+        label_dob: 'Birthday',
+        btn_proceed: 'Proceed to WhatsApp'
+    },
+    si: {
+        // Header & Navigation
+        logo_main: 'විශ්වලෝක වන්දනා',
+        logo_sub: 'පූජනීය වන්දනා සේවා',
+        nav_overview: 'මුළ පිටුව',
+        nav_history: 'ඉතිහාසය',
+        nav_services: 'සේවා',
+        nav_tours: 'චාරිකා',
+        nav_gallery: 'ඡායාරූප',
+        nav_contact: 'සම්බන්ධතා',
+        switch_lang: 'භාෂාව මාරු කරන්න',
+
+        // Table of Contents
+        toc_title: 'අන්තර්ගතය',
+        toc_1: '1 මුළ පිටුව',
+        toc_2: '2 ඉතිහාසය',
+        toc_3: '3 සේවා',
+        toc_3_1: '3.1 සිහිකල්පනාමය සංචාරය',
+        toc_3_2: '3.2 නවාතැන් පහසුකම්',
+        toc_3_3: '3.3 ප්‍රවීණ මඟ පෙන්වීම',
+        toc_4: '4 වන්දනා චාරිකා',
+        toc_5: '5 ඡායාරූප එකතුව',
+        toc_6: '6 සම්බන්ධතා තොරතුරු',
+        toc_7: '7 යොමු කිරීම්',
+
+        // Page Header
+        page_title: 'විශ්වලෝක වන්දනා',
+        page_subtitle: 'පූජනීය වන්දනා විශ්වකෝෂයෙන්',
+        hatnote: 'අධ්‍යාත්මික චාරිකා සේවාවන්හි වෙනත් භාවිතයන් සඳහා, වන්දනා සේවා බලන්න.',
+
+        // Infobox
+        infobox_title: 'විශ්වලෝක වන්දනා',
+        info_type: 'වර්ගය',
+        info_type_val: 'වන්දනා සේවාව',
+        info_founded: 'ආරම්භ වූ වර්ෂය',
+        info_hq: 'මූලස්ථානය',
+        info_hq_val: 'ශ්‍රී ලංකාව',
+        info_services: 'සේවා',
+        info_services_val: 'පූජනීය චාරිකා, අධ්‍යාත්මික මඟ පෙන්වීම',
+        info_phone: 'දුරකථනය',
+        info_email: 'විද්‍යුත් තැපෑල',
+        info_whatsapp: 'WhatsApp',
+
+        // Sections
+        section_overview: 'මුළ පිටුව',
+        section_history: 'ඉතිහාසය',
+        section_services: 'සේවා',
+        section_tours: 'වන්දනා චාරිකා',
+        section_gallery: 'ඡායාරූප එකතුව',
+        section_contact: 'සම්බන්ධතා තොරතුරු',
+        section_references: 'යොමු කිරීම්',
+        section_see_also: 'මෙයත් බලන්න',
+
+        // Overview Section
+        overview_p1: '<strong>විශ්වලෝක වන්දනා</strong> යනු පූජනීය ගමනාන්ත හරහා සකස් කරන ලද අධ්‍යාත්මික චාරිකා සඳහා විශේෂඥ වූ උසස් තත්ත්වයේ වන්දනා සේවා සංවිධානයකි. පරිවර්තනීය සංචාරක අත්දැකීම් ලබා දීමේ මෙහෙවර සමඟ පිහිටුවන ලද මෙම සංවිධානය සාම්ප්‍රදායික වන්දනා පිළිවෙත් නවීන සුවපහසුව සහ වෘත්තීය සේවා ප්‍රමිතීන් සමඟ ඒකාබද්ධ කරයි.',
+        overview_p2: 'මෙම සංවිධානය භාවනාව, සංස්කෘතික ගිලීම සහ පුද්ගලික චින්තනය සමතුලිත කරන ප්‍රවේශමෙන් සැලසුම් කරන ලද චාරිකා මාර්ග හරහා අර්ථවත් අධ්‍යාත්මික අත්දැකීම් නිර්මාණය කිරීම කෙරෙහි අවධානය යොමු කරයි. සෑම චාරිකාවක්ම සංචාරකයන්ගේ අධ්‍යාත්මික අභිලාෂයන් සමඟ අනුනාද වන අතරම ඔවුන්ගේ ශාරීරික සුවපහසුව සහ ආරක්ෂාව සහතික කිරීමට නිර්මාණය කර ඇත.',
+        overview_p3: 'දශකයකට වැඩි පළපුරුද්දක් ඇති විශ්වලෝක වන්දනා, විස්තර කෙරෙහි අවධානය යොමු කිරීම, සංස්කෘතික සංවේදීතාව සහ අව්‍යාජ අධ්‍යාත්මික අත්දැකීම් ලබා දීමේ කැපවීම සඳහා ප්‍රසිද්ධ වන්දනා සේවා කර්මාන්තයේ විශ්වාසදායක නමක් ලෙස තහවුරු කර ගෙන ඇත. සංවිධානය තනි සංචාරකයින් සහ කණ්ඩායම් යන දෙකටම සේවය කරයි, විශේෂිත අධ්‍යාත්මික අවශ්‍යතා සහ මනාපයන්ට අනුකූලව සකස් කරන ලද චාරිකා මාර්ග ඉදිරිපත් කරයි.',
+
+        // Notice Box
+        notice_title: 'සටහන:',
+        notice_text: 'සියලුම වන්දනා චාරිකා ප්‍රාදේශීය සිරිත් විරිත්, ආගමික ප්‍රොටෝකෝල සහ පරිසර සංරක්ෂණ මූලධර්මවලට ගරු කරමින් පවත්වනු ලැබේ.',
+
+        // History Section
+        history_p1: 'විශ්වලෝක වන්දනා 2014 දී ආරම්භ කරන ලද්දේ අව්‍යාජ අධ්‍යාත්මික අත්දැකීම් සොයන භක්තිකයන්ට පූජනීය වන්දනා ප්‍රවේශ විය හැකි කිරීමේ දැක්මක් සමඟිනි. නවීන වන්දනාකරුවන්ට ඔවුන්ගේ පූජනීය චාරිකාවල අධ්‍යාත්මික අව්‍යාජභාවය සහ සමකාලීන සුවපහසුව යන දෙකම අවශ්‍ය බව හඳුනා ගැනීමෙන් මෙම සංවිධානය බිහි විය.',
+        history_p2: 'පසුගිය දශකය පුරා, සංවිධානය කුඩා කණ්ඩායම් චාරිකා පැවැත්වීමේ සිට වන්දනා සේවා කර්මාන්තයේ පිළිගත් නමක් බවට වර්ධනය වී ඇත. ආරම්භකයින් අධ්‍යාත්මික අව්‍යාජභාවය වෘත්තීය සංවිධානය සහ සුවපහසුව සමඟ ඒකාබද්ධ කරන වන්දනා සේවා සඳහා වෙළඳපොලේ පරතරයක් හඳුනා ගත්හ. මෙම අවබෝධය කලාපයේ සමාන සංවිධාන විසින් අනුගමනය කරන ලද අද්විතීය සේවා ආකෘතියක් සංවර්ධනය කිරීමට හේතු විය.',
+        history_p3: 'එහි ඉතිහාසය පුරාම, විශ්වලෝක වන්දනා අධ්‍යාත්මික අඛණ්ඩතාව, සංස්කෘතික ගෞරවය සහ සේවා විශිෂ්ටත්වය යන මූලික වටිනාකම් පවත්වා ගෙන ඇත. සංවිධානය දකුණු ආසියාව සහ ඉන් ඔබ්බට ගමනාන්ත ඇතුළත් කිරීමට එහි පිරිනැමීම් පුළුල් කර ඇති අතර, එහි මුල් වසරවල නිර්වචනය කළ පුද්ගලාරෝපිත අවධානය සහ අධ්‍යාත්මික අවධානය පවත්වා ගෙන යයි.',
+
+        // Services Section
+        services_intro: 'විශ්වලෝක වන්දනා අර්ථවත් අධ්‍යාත්මික චාරිකා පහසු කිරීම සඳහා නිර්මාණය කර ඇති විස්තීර්ණ සේවා පරාසයක් ඉදිරිපත් කරයි. සංවිධානයේ සේවා දර්ශනය මූලික කණු තුනක් මත කේන්ද්‍රගත වේ:',
+        service_mindful: 'සිහිකල්පනාමය සංචාරය',
+        service_luxury: 'සුඛෝපභෝගී නවාතැන් පහසුකම්',
+        service_guidance: 'ප්‍රවීණ මඟ පෙන්වීම',
+        mindful_p1: 'සංවිධානය භාවනාව සහ අධ්‍යාත්මික වර්ධනය සඳහා විශේෂයෙන් චාරිකා මාර්ග සැලසුම් කරයි. සෑම චාරිකාවකම පුද්ගලික චින්තනය, මඟ පෙන්වන භාවනා සැසි සහ පූජනීය ස්ථානවල අධ්‍යාත්මික පිළිවෙත් සඳහා අවස්ථා ඇතුළත් වේ. චාරිකාවල වේගය හිතාමතාම මනින ලද්දේ මතුපිට සංචාරයන්ට වඩා සෑම ස්ථානයක්ම සමඟ ගැඹුරු සම්බන්ධතාවයකට ඉඩ සැලසීමටයි.',
+        mindful_p2: 'පළපුරුදු අධ්‍යාත්මික මාර්ගෝපදේශකයින් සෑම චාරිකාවකටම සමඟ එක්වන අතර, සන්දර්භය ලබා දෙමින් සහ පූජනීය අවකාශයන් සමඟ අර්ථවත් සම්බන්ධතාවයක් පහසු කරයි. චාරිකා සාම්ප්‍රදායික පිළිවෙත් වන පරිවර්තනය, පූජා උත්සව සහ මෙනෙහි කිරීමේ ඇවිදීම් ඇතුළත් කරයි, සහභාගිවන්නන්ට සෑම ගමනාන්තයක්ම අධ්‍යාත්මික වැදගත්කම සමඟ ගැඹුරින් සම්බන්ධ වීමට ඉඩ සලසයි.',
+        luxury_p1: 'ශාරීරික සුවපහසුව අධ්‍යාත්මික පුහුණුවට සහාය වන බව වටහා ගනිමින්, විශ්වලෝක වන්දනා සියලුම චාරිකා සඳහා උසස් තත්ත්වයේ නවාතැන් පහසුකම් තෝරා ගනී. හෝටල් සහ ආගන්තුක නිවාස පිරිසිදුකම, සුවපහසුව සහ වන්දනා ස්ථානවලට සමීපත්වය සඳහා ප්‍රවේශමෙන් පරීක්ෂා කරනු ලැබේ. විශේෂ ආහාර අවශ්‍යතා ඉටු කරනු ලබන අතර, සියලුම නවාතැන් පහසුකම් ඉහළ ආරක්ෂණ සහ සනීපාරක්ෂක ප්‍රමිතීන් සපුරාලයි.',
+        luxury_p2: 'සංවිධානය විවේකය සහ චින්තනය සඳහා හිතකර සාමකාමී පරිසරයන් ඉදිරිපත් කරන නවාතැන් පහසුකම්වලට ප්‍රමුඛත්වය දෙයි. තෝරාගත් බොහෝ දේපල භාවනා අවකාශයන්, උද්‍යාන සහ නිහඬ ප්‍රදේශ ඇතුළත් වන අතර වන්දනාකරුවන්ට සුවපහසුව සහ පෞද්ගලිකත්වයෙන් ඔවුන්ගේ අධ්‍යාත්මික පුහුණුවීම් දිගටම කරගෙන යා හැකිය.',
+        guidance_p1: 'වන්දනා සංවිධානය කිරීමේ දශකයකට වැඩි පළපුරුද්දක් ඇති සංවිධානය සෑම ගමනාන්තයක්ම ඓතිහාසික, සංස්කෘතික සහ අධ්‍යාත්මික වැදගත්කම පිළිබඳ හොඳින් දන්නා දැනුමැති මාර්ගෝපදේශකයින් සපයයි. මාර්ගෝපදේශකයින් කණ්ඩායම් ආරක්ෂාව සහ සමගිය සහතික කරන අතරම ප්‍රාදේශීය ප්‍රජාවන් සහ ආගමික පිළිවෙත් සමඟ අර්ථවත් සම්බන්ධතාවයක් පහසු කරයි.',
+        guidance_p2: 'මාර්ගෝපදේශක කණ්ඩායමට සෑම චාරිකාවකටම ගැඹුර සහ අව්‍යාජභාවය ගෙන එන විද්වතුන්, වෘත්තිකයන් සහ සංස්කෘතික විශේෂඥයින් ඇතුළත් වේ. ඔවුන්ගේ ප්‍රවීණත්වය වන්දනාකරුවන්ට මතුපිට මට්ටමේ දැනුම පමණක් නොව සෑම පූජනීය ස්ථානයක්ම සම්බන්ධ සම්ප්‍රදායන්, ඉතිහාසයන් සහ අධ්‍යාත්මික පිළිවෙත් පිළිබඳ ගැඹුරු අවබෝධයක් ලබා ගැනීම සහතික කරයි.',
+
+        // Tours Section
+        tours_intro: 'විශ්වලෝක වන්දනා දකුණු ආසියාව සහ ඉන් ඔබ්බට පූජනීය ගමනාන්ත වෙත විවිධ වන්දනා චාරිකා ඉදිරිපත් කරයි. චාරිකා ගමනාන්තය, කාලසීමාව සහ අධ්‍යාත්මික අවධානය අනුව වර්ගීකරණය කර ඇත. පහත දැක්වෙන්නේ වර්තමාන චාරිකා පිරිනැමීම් ය:',
+        tours_note: 'සටහන: චාරිකා කාලසටහන් සහ ලබා ගත හැකි බව වෙනස් විය හැකිය. වඩාත්ම වත්මන් තොරතුරු සහ වෙන්කිරීම් විමසීම් සඳහා කරුණාකර සංවිධානය සෘජුවම අමතන්න.',
+        loading_tours: 'චාරිකා තොරතුරු පූරණය වෙමින්...',
+
+        // Gallery Section
+        gallery_intro: 'පහත රූප විශ්වලෝක වන්දනා සේවා හරහා සංචාරය කරන ලද විවිධ වන්දනා චාරිකා සහ පූජනීය ස්ථාන ලේඛනගත කරයි. මෙම ඡායාරූප වන්දනාකරුවන් විසින් සිදු කරන ලද චාරිකාවල අධ්‍යාත්මික සාරය සහ සංස්කෘතික පොහොසත්කම ග්‍රහණය කර ගනී.',
+        loading_gallery: 'ඡායාරූප එකතුව පූරණය වෙමින්...',
+
+        // Contact Section
+        contact_intro: 'අපේක්ෂිත වන්දනාකරුවන් සහ උනන්දුවක් දක්වන පාර්ශ්වයන්ට පහත නාලිකා හරහා විශ්වලෝක වන්දනා සම්බන්ධ කර ගත හැකිය:',
+        contact_phone: 'දුරකථනය:',
+        contact_email: 'විද්‍යුත් තැපෑල:',
+        contact_whatsapp: 'WhatsApp:',
+        contact_hours: 'සංවිධානය නිත්‍ය ව්‍යාපාර වේලාවන් පවත්වා ගෙන යන අතර සාමාන්‍යයෙන් පැය 24ක් ඇතුළත විමසීම්වලට ප්‍රතිචාර දක්වයි. හදිසි කරුණු සඳහා, WhatsApp සන්නිවේදනය නිර්දේශ කරනු ලබන්නේ එය වේගවත්ම ප්‍රතිචාර කාලය සපයන බැවිනි.',
+        contact_consultation: 'වන්දනාවක් සැලසුම් කිරීමට උනන්දුවක් දක්වන අය සඳහා නොමිලේ උපදේශන ලබා ගත හැකිය. කණ්ඩායමට ඔබේ පරමාදර්ශී අධ්‍යාත්මික චාරිකාව සැලසුම් කිරීමට උපකාර කිරීම සඳහා ගමනාන්ත, චාරිකා මාර්ග, පිරිවැය සහ විශේෂ අවශ්‍යතා පිළිබඳ සවිස්තරාත්මක තොරතුරු සැපයිය හැකිය.',
+
+        // References
+        ref_1: 'විශ්වලෝක වන්දනා නිල ලේඛන (2024). "මෙහෙවර සහ දැක්ම ප්‍රකාශනය".',
+        ref_2: 'වන්දනා අධ්‍යයන සඟරාව (2023). "දකුණු ආසියාවේ නවීන වන්දනා සේවා".',
+        ref_3: 'සංචාරක සහ අධ්‍යාත්මික සඟරාව (2022). "වෘත්තීය වන්දනා සංවිධානවල නැගීම".',
+        ref_4: 'ශ්‍රී ලංකා සංචාරක මණ්ඩලය (2024). "ලියාපදිංචි වන්දනා සේවා සපයන්නන්".',
+
+        // See Also
+        see_1: 'වන්දනාව',
+        see_2: 'ශ්‍රී ලංකාවේ පූජනීය ස්ථාන',
+        see_3: 'බෞද්ධ වන්දනාව',
+        see_4: 'අධ්‍යාත්මික සංචාරක',
+        see_5: 'ආගමික සංචාරක',
+
+        // Footer
+        footer_edited: 'මෙම පිටුව අවසන් වරට සංස්කරණය කරන ලද්දේ 2024 දෙසැම්බර් 29, 09:52 (UTC) ට ය.',
+        footer_license: 'අන්තර්ගතය ලබා ගත හැක්කේ',
+        footer_license2: 'වෙනත් ආකාරයකින් සටහන් කර නොමැති නම්.',
+        footer_rights: 'සියලුම හිමිකම් ඇවිරිණි.',
+        footer_privacy: 'රහස්‍යතා ප්‍රතිපත්තිය',
+        footer_terms: 'සේවා කොන්දේසි',
+
+        // Tour Card
+        book_now: 'WhatsApp මගින් විමසන්න',
+
+        // Footer & Modal
+        footer_copyright: '© 2024 විශ්වලෝක වන්දනා. සියලුම හිමිකම් ඇවිරිණි.',
+        footer_admin: 'පරිපාලක පිවිසුම',
+        booking_title: 'ඔබේ චාරිකාව වෙන්කරවා ගන්න',
+        label_name: 'සම්පූර්ණ නම',
+        label_age: 'වයස',
+        label_gender: 'ස්ත්‍රී/පුරුෂ භාවය',
+        gender_male: 'පුරුෂ',
+        gender_female: 'ස්ත්‍රී',
+        label_phone: 'දුරකථන අංකය',
+        label_passport: 'විදේශ ගමන් බලපත්‍රයක් තිබේද?',
+        label_yes: 'ඔව්',
+        label_no: 'නැත',
+        label_nic: 'ජාතික හැඳුනුම්පත් අංකය',
+        label_dob: 'උපන් දිනය',
+        btn_proceed: 'WhatsApp වෙත යොමු වන්න'
+    }
+};
+
+let currentLang = 'si';
+
+
+
+// Language Selection Logic
+window.selectLanguage = (lang) => {
+    currentLang = lang;
+    localStorage.setItem('preferredLang', lang);
+    applyLanguage(lang);
+};
+
+window.toggleMobileLang = () => {
+    const newLang = currentLang === 'en' ? 'si' : 'en';
+    selectLanguage(newLang);
+};
+
+// -- Booking Modal Logic --
+window.openBookingModal = (tourTitle) => {
+    const modal = document.getElementById('booking-modal');
+    const panel = document.getElementById('modal-panel');
+    const titleEl = document.getElementById('modal-tour-title');
+    const hiddenInput = document.getElementById('selected-tour-name');
+
+    if(modal && panel) {
+        modal.classList.remove('hidden');
+        // Simple animation
+        setTimeout(() => {
+            panel.classList.remove('scale-95', 'opacity-0');
+            panel.classList.add('scale-100', 'opacity-100');
+        }, 10);
+    }
+    
+    if(titleEl) titleEl.innerText = tourTitle;
+    if(hiddenInput) hiddenInput.value = tourTitle;
+};
+
+window.closeBookingModal = () => {
+    const modal = document.getElementById('booking-modal');
+    const panel = document.getElementById('modal-panel');
+
+    if(panel) {
+        panel.classList.remove('scale-100', 'opacity-100');
+        panel.classList.add('scale-95', 'opacity-0');
+    }
+    
+    setTimeout(() => {
+        if(modal) modal.classList.add('hidden');
+    }, 300);
+};
+
+// Handle Form Submit
+document.addEventListener('DOMContentLoaded', () => {
+    const form = document.getElementById('booking-form');
+    if(form) {
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const tour = document.getElementById('selected-tour-name').value;
+            const name = document.getElementById('cust-name').value;
+            const age = document.getElementById('cust-age').value;
+            const gender = document.getElementById('cust-gender').value;
+            const phone = document.getElementById('cust-phone').value;
+            const passport = document.querySelector('input[name="passport"]:checked').value;
+            const nic = document.getElementById('cust-nic').value;
+            const dob = document.getElementById('cust-dob').value;
+
+            // Construct Message
+            const message = `*New Booking Request*\n\n` +
+                `*Tour:* ${tour}\n` +
+                `*Name:* ${name}\n` +
+                `*Age:* ${age}\n` +
+                `*Gender:* ${gender}\n` +
+                `*Phone:* ${phone}\n` +
+                `*Passport:* ${passport}\n` +
+                `*NIC:* ${nic}\n` +
+                `*Birthday:* ${dob}\n\n` +
+                `_Please confirm availability._`;
+
+            // WhatsApp URL
+            const url = `https://wa.me/94773434351?text=${encodeURIComponent(message)}`;
+            
+            window.open(url, '_blank');
+            closeBookingModal();
+            form.reset();
+        });
+    }
+});
+
+const applyLanguage = (lang) => {
+    const body = document.body;
+
+    // Switch fonts based on language
+    if (lang === 'si') {
+        body.classList.add('font-sinhala');
+        body.classList.remove('font-sans');
+    } else {
+        body.classList.remove('font-sinhala');
+        body.classList.add('font-sans');
+    }
+
+    // Update labels in Navbar
+    const label = document.getElementById('current-lang-label');
+    if (label) label.innerText = lang.toUpperCase();
+
+    document.querySelectorAll('[data-key]').forEach(el => {
+        const key = el.getAttribute('data-key');
+        if (translations[lang] && translations[lang][key]) {
+            el.innerHTML = translations[lang][key]; // innerHTML to support possible html entities
+        }
+    });
+
+    // Update dynamic button texts
+    const btnText = translations[lang] ? translations[lang].book_now : 'Inquire';
+    document.querySelectorAll('.book-btn-text').forEach(el => {
+        el.innerText = btnText;
+    });
+};
+
+// Custom Formatter for Price
+const formatPrice = (price) => {
+    if (!price) return 'Contact for Price';
+    return new Intl.NumberFormat('si-LK', { style: 'currency', currency: 'LKR', maximumFractionDigits: 0 }).format(price);
+};
+
+// Fetch Tours from Firestore
+async function fetchTours() {
+    const container = document.getElementById('tours-container');
+    if (!container) return;
+
+    try {
+        const q = query(collection(db, "tours"), orderBy("created_at", "desc"));
+        const querySnapshot = await getDocs(q);
+
+        const tours = [];
+        querySnapshot.forEach((doc) => {
+            tours.push({ id: doc.id, ...doc.data() });
+        });
+
+        if (tours.length === 0) {
+            container.innerHTML = `
+                <div class="col-span-full flex flex-col items-center justify-center py-20 text-center animate-pulse">
+                    <div class="w-16 h-16 bg-brand-sand rounded-full flex items-center justify-center mb-4">
+                        <span class="text-3xl">🧘</span>
+                    </div>
+                    <p class="text-brand-gray font-medium">නව චාරිකා සැලසුම් කරමින් පවතී. මඳ වේලාවකින් නැවත බලන්න.</p>
+                </div>`;
+            return;
+        }
+
+        container.innerHTML = tours.map((tour, index) => `
+            <div class="group relative bg-white rounded-[2rem] p-3 shadow-lg hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 h-full flex flex-col" data-aos="fade-up" data-aos-delay="${index * 100}">
+                <!-- Image Wrapper -->
+                <div class="relative h-64 w-full overflow-hidden rounded-[1.5rem] bg-gray-100">
+                    <img src="${tour.image_url}" alt="${tour.title}" 
+                        class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700" 
+                        onerror="this.src=fallbackImage">
+                    
+                    <!-- Overlay Gradient -->
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-60"></div>
+                    
+                    <!-- Price Tag -->
+                    <div class="absolute top-4 right-4 bg-white/90 backdrop-blur-md px-4 py-2 rounded-full shadow-lg">
+                        <span class="text-sm font-bold text-brand-maroon">${formatPrice(tour.price)}</span>
+                    </div>
+                </div>
+
+                <!-- Content -->
+                <div class="p-4 flex-grow flex flex-col mt-2">
+                    <h3 class="text-xl font-serif font-bold text-gray-900 mb-2 leading-tight group-hover:text-brand-maroon transition-colors">
+                        ${tour.title}
+                    </h3>
+                    <p class="text-gray-500 text-sm line-clamp-3 mb-6 font-light leading-relaxed flex-grow">
+                        ${tour.description}
+                    </p>
+                    
+                    <!-- Action -->
+                    <button onclick="openBookingModal('${tour.title.replace(/'/g, "\\'")}')" 
+                       class="mt-auto w-full py-4 rounded-xl bg-brand-sand hover:bg-brand-maroon text-brand-maroon hover:text-white font-bold text-sm tracking-widest uppercase transition-all duration-300 flex items-center justify-center gap-2 group-btn cursor-pointer">
+                        <span class="book-btn-text">${translations[currentLang] ? translations[currentLang].book_now : 'Book Now'}</span>
+                        <svg class="w-4 h-4 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+                    </button>
+                </div>
+            </div>
+        `).join('');
+
+    } catch (error) {
+        console.error('Error fetching tours:', error);
+        container.innerHTML = '<p class="text-center col-span-full text-red-400">Unable to load tours.</p>';
+    }
+
+    // Apply translations
+    applyLanguage(currentLang);
+}
+
+// Fetch Albums (Gallery)
+const albumsCache = {};
+
+async function fetchAlbums() {
+    const container = document.getElementById('gallery-container');
+    if (!container) return;
+
+    try {
+        const q = query(collection(db, "albums"), orderBy("created_at", "desc"));
+        const querySnapshot = await getDocs(q);
+
+        const albums = [];
+        querySnapshot.forEach((doc) => {
+            const data = doc.data();
+            albums.push({ id: doc.id, ...data });
+            albumsCache[doc.id] = data;
+        });
+
+        if (albums.length === 0) {
+            container.innerHTML = '<p class="text-center text-white/50 col-span-full py-10">Coming soon...</p>';
+            return;
+        }
+
+        // Change layout class for Albums (Grid instead of Columns)
+        container.classList.remove('columns-1', 'md:columns-2', 'lg:columns-4');
+        container.classList.add('grid', 'grid-cols-1', 'md:grid-cols-2', 'lg:grid-cols-3');
+
+        container.innerHTML = albums.map((album, index) => {
+            const cover = (album.images && album.images.length > 0) ? album.images[0] : 'images/logo.svg';
+            const count = album.images ? album.images.length : 0;
+            
+            return `
+            <div onclick="openAlbumModal('${album.id}')" class="group relative aspect-[4/3] rounded-[2.5rem] overflow-hidden cursor-pointer shadow-lg hover:shadow-glow transition-all duration-500 transform hover:-translate-y-2 border border-white/10" data-aos="fade-up" data-aos-delay="${index * 100}">
+                <img src="${cover}" alt="${album.title}" 
+                    class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-1000 brightness-90 group-hover:brightness-100">
+                
+                <div class="absolute inset-0 bg-gradient-to-t from-brand-maroon/90 via-transparent to-transparent opacity-80 group-hover:opacity-100 transition-opacity"></div>
+                
+                <div class="absolute bottom-0 left-0 right-0 p-8 translate-y-2 group-hover:translate-y-0 transition-transform duration-500">
+                    <h3 class="text-2xl font-serif font-bold text-white mb-2">${album.title}</h3>
+                    <div class="flex items-center gap-2">
+                        <span class="bg-brand-gold text-brand-maroon text-xs font-bold px-2 py-1 rounded-md uppercase tracking-wider">${count} PHOTOS</span>
+                    </div>
+                </div>
+
+                <div class="absolute top-4 right-4 bg-white/20 backdrop-blur-md p-3 rounded-full text-white opacity-0 group-hover:opacity-100 transition-opacity delay-100 transform translate-y-2 group-hover:translate-y-0">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
+                </div>
+            </div>
+        `}).join('');
+
+    } catch (error) {
+        console.error('Error fetching albums:', error);
+    }
+}
+
+window.openAlbumModal = (albumId) => {
+    const album = albumsCache[albumId];
+    if(!album) return;
+    
+    const modal = document.getElementById('album-modal');
+    const titleEl = document.getElementById('modal-album-title');
+    const grid = document.getElementById('modal-album-grid');
+    
+    if(modal) {
+        modal.classList.remove('hidden');
+        // Prevent body scroll
+        document.body.style.overflow = 'hidden';
+    }
+    
+    if(titleEl) titleEl.innerText = album.title;
+    
+    if(grid) {
+        if(album.images && album.images.length > 0) {
+            // Store images for lightbox navigation
+            window.currentAlbumImages = album.images;
+            
+            grid.innerHTML = album.images.map((url, index) => `
+                <div onclick="openLightbox(${index})" class="break-inside-avoid mb-6 rounded-2xl overflow-hidden shadow-lg border border-white/10 group relative cursor-pointer">
+                    <img src="${url}" class="w-full h-auto object-cover transform group-hover:scale-105 transition-transform duration-700" loading="lazy">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                        <svg class="w-8 h-8 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-500 transform translate-y-4 group-hover:translate-y-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"></path></svg>
+                    </div>
+                </div>
+            `).join('');
+        } else {
+             grid.innerHTML = '<p class="text-white/50 text-center py-20 bg-white/5 rounded-2xl col-span-full">No images in this album yet.</p>';
+        }
+    }
+};
+
+window.closeAlbumModal = () => {
+    const modal = document.getElementById('album-modal');
+    if(modal) {
+        modal.classList.add('hidden');
+        document.body.style.overflow = '';
+    }
+};
+
+let currentLightboxIndex = 0;
+window.currentAlbumImages = [];
+
+window.openLightbox = (index) => {
+    const modal = document.getElementById('lightbox-modal');
+    const img = document.getElementById('lightbox-image');
+    const counter = document.getElementById('lightbox-counter');
+    
+    if(modal && img && window.currentAlbumImages[index]) {
+        currentLightboxIndex = index;
+        img.src = window.currentAlbumImages[index];
+        
+        if(counter) counter.innerText = `${index + 1} / ${window.currentAlbumImages.length}`;
+
+        modal.classList.remove('hidden');
+        
+        // Animation
+        setTimeout(() => {
+            img.classList.remove('scale-95', 'opacity-0');
+            img.classList.add('scale-100', 'opacity-100');
+        }, 10);
+    }
+};
+
+window.navLightbox = (dir) => {
+    const img = document.getElementById('lightbox-image');
+    const counter = document.getElementById('lightbox-counter');
+    
+    // Fade out slightly
+    img.classList.add('opacity-50');
+    
+    setTimeout(() => {
+        let newIndex = currentLightboxIndex + dir;
+        
+        // Loop
+        if(newIndex >= window.currentAlbumImages.length) newIndex = 0;
+        if(newIndex < 0) newIndex = window.currentAlbumImages.length - 1;
+        
+        currentLightboxIndex = newIndex;
+        img.src = window.currentAlbumImages[currentLightboxIndex];
+        if(counter) counter.innerText = `${currentLightboxIndex + 1} / ${window.currentAlbumImages.length}`;
+        
+        // Fade in
+        img.classList.remove('opacity-50');
+    }, 200);
+};
+
+window.closeLightbox = () => {
+    const modal = document.getElementById('lightbox-modal');
+    const img = document.getElementById('lightbox-image');
+    
+    if(img) {
+        img.classList.remove('scale-100', 'opacity-100');
+        img.classList.add('scale-95', 'opacity-0');
+    }
+    
+    setTimeout(() => {
+        if(modal) modal.classList.add('hidden');
+        const albumModal = document.getElementById('album-modal');
+        if(!albumModal || albumModal.classList.contains('hidden')) {
+             document.body.style.overflow = '';
+        }
+    }, 300);
+};
+
+// Keyboard Nav
+document.addEventListener('keydown', (e) => {
+    const modal = document.getElementById('lightbox-modal');
+    if(modal && !modal.classList.contains('hidden')) {
+        if(e.key === 'Escape') closeLightbox();
+        if(e.key === 'ArrowRight') navLightbox(1);
+        if(e.key === 'ArrowLeft') navLightbox(-1);
+    }
+});
+
+// Init
+document.addEventListener('DOMContentLoaded', () => {
+    // Check for saved language
+    const savedLang = localStorage.getItem('preferredLang') || 'si';
+    selectLanguage(savedLang);
+
+    fetchTours();
+    fetchAlbums();
+});
+</script>
+    <script>
+        // Init AOS
+        AOS.init({
+            once: true,
+            duration: 1000,
+            offset: 50
+        });
+
+        // Lang Toggle (Helper)
+        function toggleLanguage() {
+            if (window.toggleMobileLang) window.toggleMobileLang();
+            const lang = localStorage.getItem('preferredLang') || 'en';
+            const display = document.getElementById('current-lang-display');
+            if (display) display.innerText = lang.toUpperCase();
+        }
+
+        // Init Lang Display
+        document.addEventListener('DOMContentLoaded', () => {
+            const lang = localStorage.getItem('preferredLang') || 'en';
+            const display = document.getElementById('current-lang-display');
+            if (display) display.innerText = lang.toUpperCase();
+        });
+    </script>
+</body>
+
+</html>
