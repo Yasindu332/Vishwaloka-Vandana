@@ -7,318 +7,388 @@
     <title>Vishwaloka Vandana</title>
     <meta name="description" content="Premium pilgrimage services offering transformative spiritual journeys.">
     <meta name="google-site-verification" content="hGi50r7rWLN9lSmXaUgVO880DMwFBOAxSCFMQVqASvc" />
-
-    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-
-    <!-- AOS Animation -->
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-
-    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,400;0,600;0,800;1,400&family=Noto+Sans+Sinhala:wght@300;400;600;800&display=swap"
-        rel="stylesheet">
-
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,400;0,600;0,800;1,400&family=Noto+Sans+Sinhala:wght@300;400;600;800&display=swap" rel="stylesheet">
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     colors: {
                         brand: {
-                            gold: '#D4AF37', // Metallic Gold
+                            gold: '#D4AF37',
                             goldLight: '#F5E6C4',
-                            maroon: '#590000', // Deepest Maroon
+                            maroon: '#590000',
                             maroonLight: '#800000',
-                            bg: '#F8F5F2', // Soft Cream
-                            dark: '#0f0f0f',
-                            accent: '#FF4D00' // Spiritual Orange/Saffron pop
+                            bg: '#F8F5F2',
+                            dark: '#14100e',
+                            accent: '#FF4D00'
                         }
                     },
                     fontFamily: {
                         sans: ['Outfit', 'Noto Sans Sinhala', 'sans-serif'],
-                        serif: ['Playfair Display', 'serif'],
+                        serif: ['Playfair Display', 'serif']
                     },
-                    borderRadius: {
-                        '4xl': '2.5rem',
-                        '5xl': '3.5rem'
-                    },
+                    borderRadius: { '4xl': '2.5rem', '5xl': '3.5rem' },
                     boxShadow: {
                         'glow': '0 0 40px -10px rgba(212, 175, 55, 0.5)',
-                        'card': '0 20px 40px -15px rgba(0, 0, 0, 0.1)'
+                        'card': '0 20px 40px -15px rgba(89, 0, 0, 0.18)'
                     }
                 }
             }
         }
     </script>
-
     <style>
-        /* Smooth Scrolling & Custom Scrollbar */
-        html {
-            scroll-behavior: smooth;
+        html { scroll-behavior: smooth; }
+        #home, #destinations, #tours, #gallery, #contact { scroll-margin-top: 128px; }
+        .hero-slide { opacity: 0; transition: opacity 1.1s ease; }
+        .hero-slide.active { opacity: 1; }
+        .slider-dot { width: 10px; height: 10px; border-radius: 9999px; background: rgba(255,255,255,0.55); transition: all .3s ease; cursor: pointer; border: 0; padding: 0; }
+        .slider-dot.active { width: 28px; background: #D4AF37; }
+        .story-track { scrollbar-width: none; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; }
+        .story-track::-webkit-scrollbar { display: none; }
+        .story-item { scroll-snap-align: start; }
+        .story-ring { background: linear-gradient(135deg, #D4AF37, #FF4D00, #800000); padding: 3px; border-radius: 9999px; box-shadow: 0 8px 20px -8px rgba(89,0,0,0.45); transition: transform .25s ease; }
+        .story-item:hover .story-ring, .story-item:focus-visible .story-ring { transform: translateY(-4px) scale(1.04); }
+        .story-ring img { border: 3px solid #F8F5F2; display: block; }
+        /* Scroll storytelling: pinned stage, scroll scrubs the slides like a video */
+        .journey-slide { opacity: 0; transform: scale(1.08); transition: opacity .7s ease, transform 1.4s ease; }
+        .journey-slide.active { opacity: 1; transform: scale(1); }
+        .journey-caption { opacity: 0; transform: translate(-50%, 36px); transition: opacity .55s ease, transform .55s ease; pointer-events: none; }
+        .journey-caption.active { opacity: 1; transform: translate(-50%, 0); }
+        .journey-dot { width: 34px; height: 6px; border-radius: 9999px; background: rgba(255,255,255,0.45); border: 0; cursor: pointer; transition: all .3s ease; padding: 0; }
+        .journey-dot.active { background: #D4AF37; width: 52px; }
+        @media (prefers-reduced-motion: reduce) {
+            #journey { height: auto !important; }
+            .journey-stage { position: relative !important; top: auto !important; height: auto !important; overflow: visible !important; }
+            .journey-slide { position: relative !important; height: 260px; opacity: 1 !important; transform: none !important; }
+            .journey-captions { position: relative !important; display: flex !important; flex-direction: column; gap: 12px; padding: 16px; height: auto !important; }
+            .journey-caption { position: relative !important; left: auto !important; transform: none !important; opacity: 1 !important; margin: 0 auto; width: 100%; }
         }
-
-        ::-webkit-scrollbar {
-            width: 8px;
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #F8F5F2; }
+        ::-webkit-scrollbar-thumb { background: #D4AF37; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #800000; }
+        ::selection { background: #F5E6C4; color: #590000; }
+        a:focus-visible, button:focus-visible { outline: 3px solid #FF4D00; outline-offset: 2px; }
+        .font-sinhala { font-family: 'Noto Sans Sinhala', sans-serif; }
+        .glass-nav { background: rgba(248,245,242,0.88); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid rgba(212,175,55,0.55); }
+        .hero-grad { background: linear-gradient(180deg, rgba(20,16,14,0.45) 0%, rgba(89,0,0,0.55) 55%, rgba(20,16,14,0.88) 100%); }
+        .gold-rule { height: 4px; width: 96px; border-radius: 9999px; background: linear-gradient(90deg, #D4AF37, #FF4D00); }
+        @keyframes scrollDot { 0%,100% { transform: translateY(0); opacity: 1; } 50% { transform: translateY(10px); opacity: 0.4; } }
+        .scroll-dot { animation: scrollDot 2s ease-in-out infinite; }
+        #tours-container > * { background: #FFFFFF; border: 1px solid #F5E6C4; border-top: 5px solid #D4AF37; border-radius: 1.5rem; box-shadow: 0 18px 36px -18px rgba(89,0,0,0.35); transition: transform .3s ease, box-shadow .3s ease; }
+        #tours-container > *:hover { transform: translateY(-6px); box-shadow: 0 26px 44px -16px rgba(89,0,0,0.45); border-top-color: #FF4D00; }
+        #gallery-container > * { border: 2px solid rgba(212,175,55,0.65); border-radius: 1.25rem; overflow: hidden; transition: transform .3s ease, border-color .3s ease; }
+        #gallery-container > *:hover { transform: translateY(-4px); border-color: #FF4D00; }
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
         }
-
-        ::-webkit-scrollbar-track {
-            background: #f1f1f1;
-        }
-
-        ::-webkit-scrollbar-thumb {
-            background: #D4AF37;
-            border-radius: 4px;
-        }
-
-        ::-webkit-scrollbar-thumb:hover {
-            background: #b8962e;
-        }
-
-        /* Glassmorphism */
-        .glass {
-            background: rgba(255, 255, 255, 0.7);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.5);
-        }
-
-        .glass-dark {
-            background: rgba(0, 0, 0, 0.4);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-        }
-
-        /* Text Gradients */
-        .text-gradient {
-            background: linear-gradient(to right, #590000, #D4AF37);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .gold-gradient {
-            background: linear-gradient(135deg, #D4AF37, #F5E6C4, #D4AF37);
-            background-size: 200% 200%;
-            animation: shine 4s linear infinite;
-        }
-
-        @keyframes shine {
-            0% {
-                background-position: 0% 50%;
-            }
-
-            50% {
-                background-position: 100% 50%;
-            }
-
-            100% {
-                background-position: 0% 50%;
-            }
-        }
-
-        /* Hero Image Mask */
-        .hero-mask {
-            mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
-            -webkit-mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
-        }
-
-        /* Floating Animation */
-        .float {
-            animation: float 6s ease-in-out infinite;
-        }
-
-        @keyframes float {
-            0% {
-                transform: translateY(0px);
-            }
-
-            50% {
-                transform: translateY(-20px);
-            }
-
-            100% {
-                transform: translateY(0px);
-            }
-        }
-    /* Sinhala Font Support */
-        body.sinhala {
-            font-family: 'Noto Sans Sinhala', 'Inter', sans-serif;
-        }
-
-        .font-sinhala {
-            font-family: 'Noto Sans Sinhala', sans-serif;
+        @media (max-width: 480px) {
+            #home h1 { font-size: 2.6rem; line-height: 1.08; }
+            #destinations h2, #tours h2, #gallery h2, #contact h2 { font-size: 2.1rem; }
         }
     </style>
 </head>
 
-<body class="bg-brand-bg text-brand-dark selection:bg-brand-gold selection:text-brand-maroon overflow-x-hidden">
+<body class="bg-brand-bg text-brand-dark font-sans overflow-x-hidden">
 
-    <!-- Navbar (Floating Pill) -->
-    <div class="fixed top-6 left-0 right-0 z-50 flex justify-center px-4">
-        <nav
-            class="glass rounded-full px-6 py-3 shadow-xl flex items-center gap-8 md:gap-12 transition-all duration-300 hover:scale-[1.02]">
-            <!-- Links Left -->
-            <div class="hidden md:flex gap-8 text-sm font-semibold tracking-wide text-brand-maroon">
-                <a href="#home" class="hover:text-brand-gold transition-colors" data-key="nav_overview">Home</a>
-                <a href="#tours" class="hover:text-brand-gold transition-colors" data-key="nav_tours">Tours</a>
-            </div>
-
-            <!-- Logo Center -->
-            <a href="#" class="relative -my-2 transform hover:rotate-180 transition-transform duration-700">
-                <img src="logo.svg" alt="Vishwaloka Vandana" class="h-16 w-16 object-contain drop-shadow-lg">
+    <!-- Sticky glass navbar -->
+    <header class="fixed top-0 inset-x-0 z-50 glass-nav shadow-sm">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3" aria-label="Main">
+            <a href="#home" class="flex items-center gap-3 shrink-0" aria-label="Vishwaloka Vandana - home">
+                <img src="logo.svg" alt="Vishwaloka Vandana logo" class="h-12 sm:h-16 w-auto max-w-[150px] sm:max-w-[230px] object-contain" onerror="this.onerror=null;this.src='dest-varanasi.webp'">
             </a>
-
-            <!-- Links Right -->
-            <div class="hidden md:flex gap-8 text-sm font-semibold tracking-wide text-brand-maroon">
-                <a href="#gallery" class="hover:text-brand-gold transition-colors" data-key="nav_gallery">Gallery</a>
-                <a href="#contact" class="hover:text-brand-gold transition-colors" data-key="nav_contact">Contact</a>
+            <div class="hidden lg:flex items-center gap-8 text-sm font-semibold tracking-wide text-brand-maroon">
+                <a href="#home" class="hover:text-brand-accent transition-colors" data-key="nav_overview">Home</a>
+                <a href="#destinations" class="hover:text-brand-accent transition-colors" data-key="nav_destinations">Destinations</a>
+                <a href="#tours" class="hover:text-brand-accent transition-colors" data-key="nav_tours">Tours</a>
+                <a href="#gallery" class="hover:text-brand-accent transition-colors" data-key="nav_gallery">Gallery</a>
+                <a href="#contact" class="hover:text-brand-accent transition-colors" data-key="nav_contact">Contact</a>
             </div>
-
-            <!-- Mobile Menu Toggle -->
-            <button onclick="document.getElementById('mobile-menu').classList.toggle('translate-x-full')"
-                class="md:hidden text-brand-maroon">
-                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-                </svg>
-            </button>
-        </nav>
-    </div>
-
-    <!-- Mobile Menu Overlay -->
-    <div id="mobile-menu"
-        class="fixed inset-0 z-50 bg-brand-maroon text-white flex flex-col items-center justify-center space-y-8 transform translate-x-full transition-transform duration-500 rounded-l-4xl shadow-2xl">
-        <button onclick="document.getElementById('mobile-menu').classList.toggle('translate-x-full')"
-            class="absolute top-8 right-8 text-white/50 hover:text-white">
-            <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-            </svg>
-        </button>
-        <a href="#home" class="text-3xl font-serif"
-            onclick="document.getElementById('mobile-menu').classList.add('translate-x-full')">Home</a>
-        <a href="#tours" class="text-3xl font-serif"
-            onclick="document.getElementById('mobile-menu').classList.add('translate-x-full')">Tours</a>
-        <a href="#gallery" class="text-3xl font-serif"
-            onclick="document.getElementById('mobile-menu').classList.add('translate-x-full')">Gallery</a>
-        <a href="#contact" class="text-3xl font-serif"
-            onclick="document.getElementById('mobile-menu').classList.add('translate-x-full')">Contact</a>
-        <button onclick="toggleLanguage()"
-            class="mt-8 px-8 py-3 rounded-full border border-brand-gold text-brand-gold font-bold tracking-widest uppercase">
-            Switch Language
-        </button>
-    </div>
-
-    <!-- Hero Section -->
-    <header id="home"
-        class="relative min-h-screen flex flex-col items-center justify-center pt-24 px-4 overflow-hidden">
-        <!-- Background Blob Animations -->
-        <div
-            class="absolute top-0 left-0 w-[500px] h-[500px] bg-brand-gold/20 rounded-full blur-[100px] -translate-x-1/2 -translate-y-1/2 animate-pulse">
-        </div>
-        <div
-            class="absolute bottom-0 right-0 w-[600px] h-[600px] bg-brand-maroon/10 rounded-full blur-[120px] translate-x-1/3 translate-y-1/3">
-        </div>
-
-        <div class="relative z-10 text-center max-w-5xl mx-auto" data-aos="fade-up" data-aos-duration="1200">
-
-            <h1 class="text-5xl md:text-8xl lg:text-9xl font-serif font-bold leading-tight mb-6 md:mb-8 text-brand-maroon"
-                data-key="page_title">
-                Vishwaloka <br />
-                <span
-                    class="text-transparent bg-clip-text bg-gradient-to-r from-brand-gold to-yellow-600">Vandana</span>
-            </h1>
-            <p class="text-lg md:text-2xl text-gray-600 font-light max-w-2xl mx-auto mb-10 md:mb-12 leading-relaxed px-4"
-                data-key="hero_subtitle">
-                Journey beyond the physical. Experience the divine with comfort, guidance, and peace of mind.
-            </p>
-
-            <div class="flex flex-col sm:flex-row gap-6 justify-center items-center">
-                <a href="#tours"
-                    class="group relative px-10 py-5 rounded-full bg-brand-maroon text-white font-bold tracking-widest uppercase overflow-hidden shadow-glow hover:shadow-xl transition-all hover:-translate-y-1">
-                    <span class="relative z-10" data-key="view_tours">Find Procession</span>
-                    <div
-                        class="absolute inset-0 bg-brand-gold transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-500">
-                    </div>
+            <div class="flex items-center gap-2 sm:gap-3">
+                <button onclick="toggleLanguage()" class="flex items-center gap-2 px-3 py-2 rounded-full border border-brand-maroon/25 text-brand-maroon font-bold text-xs tracking-widest hover:border-brand-gold hover:text-brand-maroonLight transition-colors" aria-label="Switch language">
+                    <span id="current-lang-display">SI</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </button>
+                <a href="https://wa.me/94773434351" target="_blank" rel="noopener" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#25D366] text-white font-bold text-sm shadow hover:-translate-y-0.5 transition-all">
+                    <span data-key="contact_whatsapp_btn">WhatsApp</span>
                 </a>
-                <button onclick="toggleLanguage()"
-                    class="flex items-center gap-2 text-brand-maroon font-bold text-sm tracking-widest hover:text-brand-gold transition-colors">
-                    <span id="current-lang-display">EN</span>
-                    <div class="w-8 h-8 rounded-full border border-brand-maroon/20 flex items-center justify-center">
-                        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7">
-                            </path>
-                        </svg>
-                    </div>
+                <button id="mobile-menu-btn" onclick="toggleMobileMenu(this)" aria-expanded="false" aria-controls="mobile-menu" aria-label="Menu" class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-full border border-brand-maroon/25 text-brand-maroon hover:border-brand-gold transition-colors">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
                 </button>
             </div>
-        </div>
-
-        <!-- Hero Image -->
-        <div class="mt-16 w-full max-w-6xl mx-auto relative group cursor-pointer"
-            onclick="window.location.href='#tours'">
-            <div
-                class="absolute inset-0 bg-brand-gold/20 rounded-4xl md:rounded-5xl transform rotate-1 group-hover:rotate-2 transition-transform duration-500">
-            </div>
-            <div
-                class="absolute inset-0 bg-brand-maroon/10 rounded-4xl md:rounded-5xl transform -rotate-1 group-hover:-rotate-2 transition-transform duration-500">
-            </div>
-            <img src="image.jpg" alt="Pilgrimage"
-                class="relative rounded-4xl md:rounded-5xl shadow-2xl w-full h-[400px] md:h-[600px] object-cover hero-mask transform group-hover:scale-[1.01] transition-transform duration-700">
-
-
+        </nav>
+        <div id="mobile-menu" class="hidden lg:hidden glass-nav border-t border-brand-gold/40">
+            <nav class="px-6 py-4 flex flex-col gap-1 text-brand-maroon font-semibold" aria-label="Mobile">
+                <a href="#home" class="py-3 border-b border-brand-gold/30" data-key="nav_overview" onclick="document.getElementById('mobile-menu').classList.add('hidden')">Home</a>
+                <a href="#destinations" class="py-3 border-b border-brand-gold/30" data-key="nav_destinations" onclick="document.getElementById('mobile-menu').classList.add('hidden')">Destinations</a>
+                <a href="#tours" class="py-3 border-b border-brand-gold/30" data-key="nav_tours" onclick="document.getElementById('mobile-menu').classList.add('hidden')">Tours</a>
+                <a href="#gallery" class="py-3 border-b border-brand-gold/30" data-key="nav_gallery" onclick="document.getElementById('mobile-menu').classList.add('hidden')">Gallery</a>
+                <a href="#contact" class="py-3" data-key="nav_contact" onclick="document.getElementById('mobile-menu').classList.add('hidden')">Contact</a>
+                <a href="https://wa.me/94773434351" target="_blank" rel="noopener" class="mt-3 mb-2 inline-flex justify-center px-6 py-3.5 rounded-full bg-[#25D366] text-white font-bold"><span data-key="contact_whatsapp_btn">WhatsApp</span></a>
+            </nav>
         </div>
     </header>
 
-    <!-- Services Strip -->
-    <div class="py-12 bg-white border-y border-brand-maroon/5 relative overflow-hidden">
-        <div class="absolute inset-0 bg-brand-bg opacity-50"></div>
-        <div
-            class="max-w-7xl mx-auto px-4 relative z-10 grid grid-cols-1 md:grid-cols-3 gap-8 text-center divide-y md:divide-y-0 md:divide-x divide-brand-maroon/10">
-            <div class="p-4" data-aos="fade-up" data-aos-delay="0">
-                <span class="text-4xl mb-4 block">🧘‍♂️</span>
-                <h3 class="font-serif font-bold text-xl text-brand-maroon mb-2" data-key="service_mindful">Mindful
-                    Travel</h3>
-                <p class="text-sm text-gray-500" data-key="service_mindful_desc">Guided meditation & reflection</p>
-            </div>
-            <div class="p-4" data-aos="fade-up" data-aos-delay="100">
-                <span class="text-4xl mb-4 block">⭐️</span>
-                <h3 class="font-serif font-bold text-xl text-brand-maroon mb-2" data-key="service_luxury">Premium
-                    Comfort</h3>
-                <p class="text-sm text-gray-500" data-key="service_luxury_desc">Best-in-class accommodations</p>
-            </div>
-            <div class="p-4" data-aos="fade-up" data-aos-delay="200">
-                <span class="text-4xl mb-4 block">🤝</span>
-                <h3 class="font-serif font-bold text-xl text-brand-maroon mb-2" data-key="service_guidance">Trusted
-                    Guides</h3>
-                <p class="text-sm text-gray-500" data-key="service_guidance_desc">Experts with local knowledge</p>
+    <!-- Full-bleed hero -->
+    <section id="home" class="relative min-h-[100svh] flex items-center justify-center overflow-hidden bg-brand-dark">
+        <img src="hero-bodh-gaya.webp" alt="Mahabodhi Temple, Bodh Gaya - sacred pilgrimage site" class="hero-slide active absolute inset-0 w-full h-full object-cover" onerror="this.onerror=null;this.src='dest-varanasi.webp'">
+        <img src="dest-varanasi.webp" alt="Ghats on the Ganges River, Varanasi" loading="lazy" class="hero-slide absolute inset-0 w-full h-full object-cover" onerror="this.onerror=null;this.src='hero-bodh-gaya.webp'">
+        <img src="dest-lumbini.webp" alt="Maya Devi Temple, Lumbini" loading="lazy" class="hero-slide absolute inset-0 w-full h-full object-cover" onerror="this.onerror=null;this.src='hero-bodh-gaya.webp'">
+        <div class="absolute inset-0 hero-grad" aria-hidden="true"></div>
+        <div class="relative z-10 text-center max-w-5xl mx-auto px-4 pt-36 pb-28" data-aos="fade-up" data-aos-duration="1200">
+            <h1 class="text-5xl sm:text-6xl md:text-8xl font-serif font-bold leading-[1.05] text-white mb-6" data-key="page_title">Vishwaloka <br><span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-gold to-brand-goldLight">Vandana</span></h1>
+            <div class="gold-rule mx-auto mb-8" aria-hidden="true"></div>
+            <p class="text-lg md:text-2xl text-brand-goldLight/95 font-light max-w-2xl mx-auto mb-10 leading-relaxed" data-key="hero_subtitle">Journey beyond the physical. Experience the divine with comfort, guidance, and peace of mind.</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                <a href="https://wa.me/94773434351" target="_blank" rel="noopener" class="w-full sm:w-auto inline-flex justify-center items-center gap-3 px-10 py-4 rounded-full bg-[#25D366] text-white font-bold tracking-wide shadow-glow hover:-translate-y-1 transition-all">
+                    <span data-key="contact_whatsapp_btn">WhatsApp</span>
+                </a>
+                <a href="#tours" class="w-full sm:w-auto inline-flex justify-center items-center px-10 py-4 rounded-full bg-brand-accent text-white font-bold tracking-wide shadow-glow hover:-translate-y-1 hover:bg-brand-gold hover:text-brand-maroon transition-all">
+                    <span data-key="view_tours">Find Procession</span>
+                </a>
             </div>
         </div>
-    </div>
+        <div class="absolute bottom-24 left-1/2 -translate-x-1/2 z-10 flex items-center gap-2" role="tablist" aria-label="Hero photo slides">
+            <button type="button" class="slider-dot active" onclick="goHero(0)" aria-label="Slide 1: Bodh Gaya"></button>
+            <button type="button" class="slider-dot" onclick="goHero(1)" aria-label="Slide 2: Varanasi"></button>
+            <button type="button" class="slider-dot" onclick="goHero(2)" aria-label="Slide 3: Lumbini"></button>
+        </div>
+        <a href="#stories" class="absolute bottom-6 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2 text-brand-goldLight/90 hover:text-brand-gold transition-colors" aria-label="Scroll to explore">
+            <span class="text-xs font-bold tracking-widest uppercase" data-key="scroll_down">Scroll to explore</span>
+            <span class="scroll-dot w-6 h-10 rounded-full border-2 border-current flex justify-center pt-2" aria-hidden="true"><span class="w-1.5 h-1.5 rounded-full bg-current"></span></span>
+        </a>
+    </section>
 
-    <!-- Tours Section -->
-    <section id="tours" class="py-24 bg-brand-bg relative">
-        <div class="max-w-7xl mx-auto px-4">
-            <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
-                <div>
-                    <h2 class="text-5xl md:text-7xl font-serif font-bold text-brand-maroon mb-4"
-                        data-key="section_tours">Sacred <br /><span class="text-brand-gold italic">Journeys</span></h2>
-                    <p class="text-gray-500 max-w-md">Our carefully curated pilgrimage packages designed to provide you
-                        with the most fulfilling spiritual experience.</p>
-                </div>
-                <div>
-                    <a href="#contact"
-                        class="inline-flex items-center justify-center w-16 h-16 rounded-full border border-brand-maroon/20 hover:bg-brand-maroon hover:text-white transition-all transform hover:rotate-45">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
-                        </svg>
-                    </a>
-                </div>
+    <!-- Sacred stories: horizontal story-style scrolling row -->
+    <section id="stories" class="bg-brand-bg pt-12 pb-4 scroll-mt-32" aria-label="Sacred places">
+        <div class="max-w-7xl mx-auto px-4 flex items-end justify-between gap-4 mb-5">
+            <div>
+                <h2 class="text-3xl sm:text-4xl font-serif font-bold text-brand-maroon" data-key="story_title">Sacred Stories</h2>
+                <p class="text-sm text-gray-600 mt-1" data-key="story_sub">Swipe to explore sacred places</p>
             </div>
+            <div class="hidden sm:flex gap-2 shrink-0">
+                <button type="button" aria-label="Scroll stories left" onclick="document.getElementById('story-track').scrollBy({left:-340,behavior:'smooth'})" class="w-11 h-11 rounded-full bg-white border border-brand-gold/60 text-brand-maroon font-bold shadow hover:bg-brand-goldLight transition-colors">&larr;</button>
+                <button type="button" aria-label="Scroll stories right" onclick="document.getElementById('story-track').scrollBy({left:340,behavior:'smooth'})" class="w-11 h-11 rounded-full bg-white border border-brand-gold/60 text-brand-maroon font-bold shadow hover:bg-brand-goldLight transition-colors">&rarr;</button>
+            </div>
+        </div>
+        <div id="story-track" class="story-track flex gap-5 sm:gap-7 overflow-x-auto px-4 sm:px-6 pb-6 pt-2 max-w-7xl mx-auto">
+            <a href="#destinations" class="story-item shrink-0 flex flex-col items-center gap-2 w-24 sm:w-28">
+                <span class="story-ring"><img src="hero-bodh-gaya.webp" alt="Bodh Gaya" class="w-20 h-20 sm:w-24 sm:h-24 rounded-full object-cover" loading="lazy" onerror="this.onerror=null;this.src='logo.svg'"></span>
+                <span class="text-sm font-semibold text-brand-maroon text-center" data-key="dest_bodh">Bodh Gaya</span>
+            </a>
+            <a href="#destinations" class="story-item shrink-0 flex flex-col items-center gap-2 w-24 sm:w-28">
+                <span class="story-ring"><img src="dest-sarnath.webp" alt="Sarnath" class="w-20 h-20 sm:w-24 sm:h-24 rounded-full object-cover" loading="lazy" onerror="this.onerror=null;this.src='logo.svg'"></span>
+                <span class="text-sm font-semibold text-brand-maroon text-center" data-key="dest_sarnath">Sarnath</span>
+            </a>
+            <a href="#destinations" class="story-item shrink-0 flex flex-col items-center gap-2 w-24 sm:w-28">
+                <span class="story-ring"><img src="dest-lumbini.webp" alt="Lumbini" class="w-20 h-20 sm:w-24 sm:h-24 rounded-full object-cover" loading="lazy" onerror="this.onerror=null;this.src='logo.svg'"></span>
+                <span class="text-sm font-semibold text-brand-maroon text-center" data-key="dest_lumbini">Lumbini</span>
+            </a>
+            <a href="#destinations" class="story-item shrink-0 flex flex-col items-center gap-2 w-24 sm:w-28">
+                <span class="story-ring"><img src="dest-varanasi.webp" alt="Varanasi" class="w-20 h-20 sm:w-24 sm:h-24 rounded-full object-cover" loading="lazy" onerror="this.onerror=null;this.src='logo.svg'"></span>
+                <span class="text-sm font-semibold text-brand-maroon text-center" data-key="dest_varanasi">Varanasi</span>
+            </a>
+            <a href="#destinations" class="story-item shrink-0 flex flex-col items-center gap-2 w-24 sm:w-28">
+                <span class="story-ring"><img src="dest-pashupatinath.webp" alt="Pashupatinath" class="w-20 h-20 sm:w-24 sm:h-24 rounded-full object-cover" loading="lazy" onerror="this.onerror=null;this.src='logo.svg'"></span>
+                <span class="text-sm font-semibold text-brand-maroon text-center" data-key="dest_pashupatinath">Pashupatinath</span>
+            </a>
+            <a href="#destinations" class="story-item shrink-0 flex flex-col items-center gap-2 w-24 sm:w-28">
+                <span class="story-ring"><img src="dest-kushinagar.webp" alt="Kushinagar" class="w-20 h-20 sm:w-24 sm:h-24 rounded-full object-cover" loading="lazy" onerror="this.onerror=null;this.src='logo.svg'"></span>
+                <span class="text-sm font-semibold text-brand-maroon text-center" data-key="dest_kushinagar">Kushinagar</span>
+            </a>
+            <a href="#destinations" class="story-item shrink-0 flex flex-col items-center gap-2 w-24 sm:w-28">
+                <span class="story-ring"><img src="dest-anuradhapura.webp" alt="Anuradhapura" class="w-20 h-20 sm:w-24 sm:h-24 rounded-full object-cover" loading="lazy" onerror="this.onerror=null;this.src='logo.svg'"></span>
+                <span class="text-sm font-semibold text-brand-maroon text-center" data-key="dest_anuradhapura">Anuradhapura</span>
+            </a>
+        </div>
+    </section>
 
+    <!-- Stats strip: only numbers already stated in the existing site text (2014 founding, over a decade of experience, 24-hour response) -->
+    <section class="bg-brand-maroon border-y-4 border-brand-gold" aria-label="Vishwaloka Vandana in numbers">
+        <div class="max-w-6xl mx-auto px-4 py-10 grid grid-cols-1 sm:grid-cols-3 gap-8 text-center" data-aos="fade-up">
+            <div>
+                <p class="font-serif text-4xl font-bold text-brand-goldLight">2014</p>
+                <p class="text-brand-goldLight/80 text-sm font-semibold tracking-wide mt-1" data-key="stat_founded_label">Founded</p>
+            </div>
+            <div>
+                <p class="font-serif text-4xl font-bold text-brand-goldLight" data-key="stat_experience_value">A Decade+</p>
+                <p class="text-brand-goldLight/80 text-sm font-semibold tracking-wide mt-1" data-key="stat_experience_label">Of pilgrimage service</p>
+            </div>
+            <div>
+                <p class="font-serif text-4xl font-bold text-brand-goldLight" data-key="stat_response_value">24 hours</p>
+                <p class="text-brand-goldLight/80 text-sm font-semibold tracking-wide mt-1" data-key="stat_response_label">Response time</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience / services -->
+    <section id="services" class="py-20 sm:py-24 bg-brand-bg">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <h2 class="text-4xl sm:text-5xl font-serif font-bold text-brand-maroon mb-4" data-key="section_services">Services</h2>
+                <div class="gold-rule mx-auto" aria-hidden="true"></div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <article class="group bg-white rounded-3xl overflow-hidden shadow-card border border-brand-goldLight hover:-translate-y-2 transition-transform duration-300" data-aos="fade-up">
+                    <div class="h-52 overflow-hidden"><img src="dest-sarnath.webp" alt="Dhamek Stupa, Sarnath" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" onerror="this.onerror=null;this.src='logo.svg'"></div>
+                    <div class="p-7 text-center">
+                        <span class="text-3xl mb-3 block" aria-hidden="true">🧘‍♂️</span>
+                        <h3 class="font-serif font-bold text-xl text-brand-maroon mb-2" data-key="service_mindful">Mindful Travel</h3>
+                        <p class="text-sm text-gray-600" data-key="service_mindful_desc">Guided meditation & reflection</p>
+                    </div>
+                </article>
+                <article class="group bg-white rounded-3xl overflow-hidden shadow-card border border-brand-goldLight hover:-translate-y-2 transition-transform duration-300" data-aos="fade-up" data-aos-delay="100">
+                    <div class="h-52 overflow-hidden"><img src="dest-pashupatinath.webp" alt="Pashupatinath Temple, Kathmandu" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" onerror="this.onerror=null;this.src='logo.svg'"></div>
+                    <div class="p-7 text-center">
+                        <span class="text-3xl mb-3 block" aria-hidden="true">⭐️</span>
+                        <h3 class="font-serif font-bold text-xl text-brand-maroon mb-2" data-key="service_luxury">Premium Comfort</h3>
+                        <p class="text-sm text-gray-600" data-key="service_luxury_desc">Best-in-class accommodations</p>
+                    </div>
+                </article>
+                <article class="group bg-white rounded-3xl overflow-hidden shadow-card border border-brand-goldLight hover:-translate-y-2 transition-transform duration-300" data-aos="fade-up" data-aos-delay="200">
+                    <div class="h-52 overflow-hidden"><img src="dest-lumbini.webp" alt="Maya Devi Temple, Lumbini" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" onerror="this.onerror=null;this.src='logo.svg'"></div>
+                    <div class="p-7 text-center">
+                        <span class="text-3xl mb-3 block" aria-hidden="true">🤝</span>
+                        <h3 class="font-serif font-bold text-xl text-brand-maroon mb-2" data-key="service_guidance">Trusted Guides</h3>
+                        <p class="text-sm text-gray-600" data-key="service_guidance_desc">Experts with local knowledge</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Signature destinations -->
+    <section id="destinations" class="py-20 sm:py-24 bg-brand-dark relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 relative z-10">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <h2 class="text-4xl sm:text-5xl font-serif font-bold text-brand-goldLight mb-4" data-key="destinations_title">Signature Destinations</h2>
+                <p class="text-white/70 max-w-xl mx-auto mb-6" data-key="destinations_intro">Sacred places on our pilgrimage journeys</p>
+                <div class="gold-rule mx-auto" aria-hidden="true"></div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <figure class="group relative rounded-3xl overflow-hidden shadow-card md:col-span-2 h-72" data-aos="fade-up">
+                    <img src="hero-bodh-gaya.webp" alt="Mahabodhi Temple, Bodh Gaya" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" onerror="this.onerror=null;this.src='dest-varanasi.webp'">
+                    <figcaption class="absolute inset-x-0 bottom-0 p-6 bg-gradient-to-t from-brand-dark/95 via-brand-dark/40 to-transparent">
+                        <h3 class="font-serif text-2xl font-bold text-white" data-key="dest_bodh">Bodh Gaya</h3>
+                        <p class="text-brand-goldLight text-sm font-semibold" data-key="dest_bodh_sub">Mahabodhi Temple</p>
+                        <p class="text-white/60 text-[11px] mt-1" data-key="credit_bodh">Photo: Sumitsurai · CC BY-SA 4.0</p>
+                    </figcaption>
+                </figure>
+                <figure class="group relative rounded-3xl overflow-hidden shadow-card h-72" data-aos="fade-up" data-aos-delay="100">
+                    <img src="dest-sarnath.webp" alt="Dhamek Stupa, Sarnath" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" onerror="this.onerror=null;this.src='logo.svg'">
+                    <figcaption class="absolute inset-x-0 bottom-0 p-6 bg-gradient-to-t from-brand-dark/95 via-brand-dark/40 to-transparent">
+                        <h3 class="font-serif text-2xl font-bold text-white" data-key="dest_sarnath">Sarnath</h3>
+                        <p class="text-brand-goldLight text-sm font-semibold" data-key="dest_sarnath_sub">Dhamek Stupa</p>
+                        <p class="text-white/60 text-[11px] mt-1" data-key="credit_sarnath">Photo: SpeakingArch · CC BY-SA 4.0</p>
+                    </figcaption>
+                </figure>
+                <figure class="group relative rounded-3xl overflow-hidden shadow-card h-72" data-aos="fade-up" data-aos-delay="200">
+                    <img src="dest-kushinagar.webp" alt="Kushinagar pilgrimage site" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" onerror="this.onerror=null;this.src='logo.svg'">
+                    <figcaption class="absolute inset-x-0 bottom-0 p-6 bg-gradient-to-t from-brand-dark/95 via-brand-dark/40 to-transparent">
+                        <h3 class="font-serif text-2xl font-bold text-white" data-key="dest_kushinagar">Kushinagar</h3>
+                        <p class="text-white/60 text-[11px] mt-2" data-key="credit_kushinagar">Photo: Prince Roy · CC BY 2.0</p>
+                    </figcaption>
+                </figure>
+                <figure class="group relative rounded-3xl overflow-hidden shadow-card h-72" data-aos="fade-up">
+                    <img src="dest-lumbini.webp" alt="Maya Devi Temple, Lumbini" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" onerror="this.onerror=null;this.src='logo.svg'">
+                    <figcaption class="absolute inset-x-0 bottom-0 p-6 bg-gradient-to-t from-brand-dark/95 via-brand-dark/40 to-transparent">
+                        <h3 class="font-serif text-2xl font-bold text-white" data-key="dest_lumbini">Lumbini</h3>
+                        <p class="text-brand-goldLight text-sm font-semibold" data-key="dest_lumbini_sub">Maya Devi Temple</p>
+                        <p class="text-white/60 text-[11px] mt-1" data-key="credit_lumbini">Photo: Rangan Datta Wiki · CC BY-SA 4.0</p>
+                    </figcaption>
+                </figure>
+                <figure class="group relative rounded-3xl overflow-hidden shadow-card h-72" data-aos="fade-up" data-aos-delay="100">
+                    <img src="dest-varanasi.webp" alt="Ghats on the Ganges River, Varanasi" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" onerror="this.onerror=null;this.src='logo.svg'">
+                    <figcaption class="absolute inset-x-0 bottom-0 p-6 bg-gradient-to-t from-brand-dark/95 via-brand-dark/40 to-transparent">
+                        <h3 class="font-serif text-2xl font-bold text-white" data-key="dest_varanasi">Varanasi</h3>
+                        <p class="text-brand-goldLight text-sm font-semibold" data-key="dest_varanasi_sub">Ghats on the Ganges</p>
+                        <p class="text-white/60 text-[11px] mt-1" data-key="credit_varanasi">Photo: Vyacheslav Argenberg · CC BY 4.0</p>
+                    </figcaption>
+                </figure>
+                <figure class="group relative rounded-3xl overflow-hidden shadow-card h-72" data-aos="fade-up" data-aos-delay="200">
+                    <img src="dest-pashupatinath.webp" alt="Pashupatinath Temple, Kathmandu" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" onerror="this.onerror=null;this.src='logo.svg'">
+                    <figcaption class="absolute inset-x-0 bottom-0 p-6 bg-gradient-to-t from-brand-dark/95 via-brand-dark/40 to-transparent">
+                        <h3 class="font-serif text-2xl font-bold text-white" data-key="dest_pashupatinath">Pashupatinath</h3>
+                        <p class="text-brand-goldLight text-sm font-semibold" data-key="dest_pashupatinath_sub">Kathmandu</p>
+                        <p class="text-white/60 text-[11px] mt-1" data-key="credit_pashupatinath">Photo: Bijay Chaurasia · CC BY-SA 4.0</p>
+                    </figcaption>
+                </figure>
+                <figure class="group relative rounded-3xl overflow-hidden shadow-card h-72 sm:col-span-2 lg:col-span-1" data-aos="fade-up" data-aos-delay="100">
+                    <img src="dest-anuradhapura.webp" alt="Anuradhapura pilgrimage site" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" onerror="this.onerror=null;this.src='logo.svg'">
+                    <figcaption class="absolute inset-x-0 bottom-0 p-6 bg-gradient-to-t from-brand-dark/95 via-brand-dark/40 to-transparent">
+                        <h3 class="font-serif text-2xl font-bold text-white" data-key="dest_anuradhapura">Anuradhapura</h3>
+                        <p class="text-white/60 text-[11px] mt-2" data-key="credit_anuradhapura">Photo: Nipuna Gamage · CC BY-SA 4.0</p>
+                    </figcaption>
+                </figure>
+            </div>
+        </div>
+    </section>
+
+    <!-- Scroll storytelling: pinned stage scrubbed by scroll, like a video -->
+    <section id="journey" class="relative h-[520vh] bg-brand-dark" aria-label="Scroll story: sacred journey">
+        <div class="journey-stage sticky top-[104px] sm:top-[128px] h-[calc(100svh-104px)] sm:h-[calc(100svh-128px)] overflow-hidden">
+            <img src="hero-bodh-gaya.webp" alt="Mahabodhi Temple, Bodh Gaya" loading="lazy" class="journey-slide active absolute inset-0 w-full h-full object-cover" onerror="this.onerror=null;this.src='dest-varanasi.webp'">
+            <img src="dest-sarnath.webp" alt="Dhamek Stupa, Sarnath" loading="lazy" class="journey-slide absolute inset-0 w-full h-full object-cover" onerror="this.onerror=null;this.src='logo.svg'">
+            <img src="dest-lumbini.webp" alt="Maya Devi Temple, Lumbini" loading="lazy" class="journey-slide absolute inset-0 w-full h-full object-cover" onerror="this.onerror=null;this.src='logo.svg'">
+            <img src="dest-varanasi.webp" alt="Ghats on the Ganges, Varanasi" loading="lazy" class="journey-slide absolute inset-0 w-full h-full object-cover" onerror="this.onerror=null;this.src='logo.svg'">
+            <div class="absolute inset-0 bg-gradient-to-t from-brand-dark/95 via-brand-dark/25 to-brand-dark/40" aria-hidden="true"></div>
+            <div class="absolute top-0 inset-x-0 h-1.5 bg-white/20" aria-hidden="true"><div id="journey-progress" class="h-full w-0 bg-gradient-to-r from-brand-gold to-brand-accent"></div></div>
+            <div class="absolute top-5 inset-x-0 px-5 sm:px-10 flex items-start justify-between gap-4">
+                <div>
+                    <h2 class="text-2xl sm:text-4xl font-serif font-bold text-white drop-shadow" data-key="journey_title">Scroll the Journey</h2>
+                    <p class="text-sm text-brand-goldLight/95 font-semibold mt-1" data-key="journey_hint">Keep scrolling to continue the story</p>
+                </div>
+                <span id="journey-counter" class="shrink-0 text-white font-serif font-bold text-xl sm:text-2xl bg-brand-dark/50 backdrop-blur px-4 py-2 rounded-full border border-brand-gold/50">01 / 04</span>
+            </div>
+            <div class="journey-captions absolute inset-x-0 bottom-24 sm:bottom-28 h-52 sm:h-60 px-4">
+                <article class="journey-caption active absolute left-1/2 bottom-0 w-[min(92vw,560px)] bg-white/92 backdrop-blur rounded-3xl p-6 sm:p-8 text-center shadow-2xl border-t-4 border-brand-gold" style="background:rgba(255,255,255,0.93)">
+                    <p class="text-brand-accent font-bold tracking-widest text-xs uppercase mb-2" data-key="dest_bodh_sub">Mahabodhi Temple</p>
+                    <h3 class="font-serif text-3xl font-bold text-brand-maroon mb-3" data-key="dest_bodh">Bodh Gaya</h3>
+                    <p class="text-gray-600" data-key="j1_text">Begin where the Buddha attained enlightenment, beneath the Bodhi tree.</p>
+                </article>
+                <article class="journey-caption absolute left-1/2 bottom-0 w-[min(92vw,560px)] bg-white/92 backdrop-blur rounded-3xl p-6 sm:p-8 text-center shadow-2xl border-t-4 border-brand-gold" style="background:rgba(255,255,255,0.93)">
+                    <p class="text-brand-accent font-bold tracking-widest text-xs uppercase mb-2" data-key="dest_sarnath_sub">Dhamek Stupa</p>
+                    <h3 class="font-serif text-3xl font-bold text-brand-maroon mb-3" data-key="dest_sarnath">Sarnath</h3>
+                    <p class="text-gray-600" data-key="j2_text">Walk where the first sermon was given, around the Dhamek Stupa.</p>
+                </article>
+                <article class="journey-caption absolute left-1/2 bottom-0 w-[min(92vw,560px)] bg-white/92 backdrop-blur rounded-3xl p-6 sm:p-8 text-center shadow-2xl border-t-4 border-brand-gold" style="background:rgba(255,255,255,0.93)">
+                    <p class="text-brand-accent font-bold tracking-widest text-xs uppercase mb-2" data-key="dest_lumbini_sub">Maya Devi Temple</p>
+                    <h3 class="font-serif text-3xl font-bold text-brand-maroon mb-3" data-key="dest_lumbini">Lumbini</h3>
+                    <p class="text-gray-600" data-key="j3_text">Stand at Lumbini, the birthplace of the Buddha, by Maya Devi Temple.</p>
+                </article>
+                <article class="journey-caption absolute left-1/2 bottom-0 w-[min(92vw,560px)] bg-white/92 backdrop-blur rounded-3xl p-6 sm:p-8 text-center shadow-2xl border-t-4 border-brand-gold" style="background:rgba(255,255,255,0.93)">
+                    <p class="text-brand-accent font-bold tracking-widest text-xs uppercase mb-2" data-key="dest_varanasi_sub">Ghats on the Ganges</p>
+                    <h3 class="font-serif text-3xl font-bold text-brand-maroon mb-3" data-key="dest_varanasi">Varanasi</h3>
+                    <p class="text-gray-600" data-key="j4_text">Watch evening prayers by the Ganges ghats in Varanasi.</p>
+                </article>
+            </div>
+            <div class="absolute bottom-8 inset-x-0 flex justify-center gap-2 px-4" role="tablist" aria-label="Journey stops">
+                <button type="button" class="journey-dot active" onclick="goJourney(0)" aria-label="Stop 1: Bodh Gaya"></button>
+                <button type="button" class="journey-dot" onclick="goJourney(1)" aria-label="Stop 2: Sarnath"></button>
+                <button type="button" class="journey-dot" onclick="goJourney(2)" aria-label="Stop 3: Lumbini"></button>
+                <button type="button" class="journey-dot" onclick="goJourney(3)" aria-label="Stop 4: Varanasi"></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tours (Firestore) -->
+    <section id="tours" class="py-20 sm:py-24 bg-brand-bg border-t-[6px] border-brand-gold relative">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-14 gap-6" data-aos="fade-up">
+                <div>
+                    <h2 class="text-4xl sm:text-5xl md:text-6xl font-serif font-bold text-brand-maroon mb-4" data-key="section_tours">Sacred <br><span class="text-brand-gold italic">Journeys</span></h2>
+                    <p class="text-gray-600 max-w-md" data-key="tours_intro">Our carefully curated pilgrimage packages designed to provide you with the most fulfilling spiritual experience.</p>
+                </div>
+                <a href="#contact" aria-label="Contact" class="inline-flex items-center justify-center w-16 h-16 shrink-0 rounded-full bg-brand-maroon text-white border border-brand-gold/50 hover:bg-brand-accent transition-all transform hover:rotate-45">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                </a>
+            </div>
             <div id="tours-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <!-- Loaded via JS -->
                 <div class="col-span-full h-96 flex items-center justify-center">
                     <div class="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-brand-gold"></div>
                 </div>
@@ -326,65 +396,63 @@
         </div>
     </section>
 
-    <!-- Gallery Section -->
-    <section id="gallery" class="py-24 bg-brand-maroon text-white rounded-t-[4rem] relative mt-12 overflow-hidden">
-        <!-- Decoration -->
-        <div
-            class="absolute top-0 right-0 w-[800px] h-[800px] bg-gradient-to-br from-brand-maroonLight to-brand-maroon rounded-full blur-3xl opacity-50 -translate-y-1/2 translate-x-1/2">
-        </div>
-
+    <!-- Gallery (Firestore) -->
+    <section id="gallery" class="py-20 sm:py-24 bg-brand-maroon text-white relative overflow-hidden">
         <div class="max-w-7xl mx-auto px-4 relative z-10">
-            <div class="text-center mb-16" data-aos="fade-up">
-                <h2 class="text-5xl md:text-7xl font-serif font-bold mb-6" data-key="our_gallery">Visual Chronicle</h2>
-                <div class="w-24 h-1 bg-brand-gold mx-auto"></div>
+            <div class="text-center mb-14" data-aos="fade-up">
+                <h2 class="text-4xl sm:text-5xl md:text-6xl font-serif font-bold mb-6 text-brand-goldLight" data-key="our_gallery">Visual Chronicle</h2>
+                <div class="gold-rule mx-auto" aria-hidden="true"></div>
             </div>
-
             <div id="gallery-container" class="columns-1 md:columns-2 lg:columns-4 gap-6 space-y-6">
-                <!-- Loaded via JS -->
+                <div class="break-inside-avoid rounded-[2rem] overflow-hidden border border-brand-gold/50 bg-white/5">
+                    <img src="dest-varanasi.webp" alt="Vishwaloka Vandana pilgrimage" class="w-full h-64 object-cover" loading="lazy" onerror="this.onerror=null;this.src='logo.svg'">
+                    <p class="p-6 text-center text-white/70">Loading gallery…</p>
+                </div>
             </div>
         </div>
     </section>
 
-    <!-- Contact & Footer -->
-    <section id="contact" class="py-24 bg-white">
+    <!-- Contact -->
+    <section id="contact" class="py-20 sm:py-24 bg-brand-goldLight/50">
         <div class="max-w-5xl mx-auto px-4 text-center">
-            <div class="bg-brand-bg rounded-[3rem] p-8 md:p-16 shadow-2xl relative overflow-hidden group">
-                <div
-                    class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-brand-maroon via-brand-gold to-brand-maroon">
-                </div>
-
-                <h2 class="text-4xl md:text-6xl font-serif font-bold text-brand-maroon mb-6"
-                    data-key="contact_us_title">Begin Your Journey</h2>
-                <p class="text-gray-600 text-lg mb-10 max-w-2xl mx-auto" data-key="contact_consultation">
-                    Ready to embark on a spiritual pilgrimage? Connect with us directly to plan your sacred travel.
-                </p>
-
-                <div class="flex flex-col md:flex-row gap-6 justify-center">
-                    <a href="https://wa.me/94773434351" target="_blank"
-                        class="px-10 py-5 rounded-2xl bg-[#25D366] text-white font-bold text-lg hover:shadow-lg hover:shadow-green-200 hover:-translate-y-1 transition-all flex items-center justify-center gap-3">
-                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
-                            <path
-                                d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.008-.57-.008-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z" />
-                        </svg>
-                        WhatsApp
+            <div class="relative overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-brand-maroonLight via-brand-maroon to-brand-dark p-8 md:p-16 shadow-2xl" data-aos="fade-up">
+                <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-brand-gold via-brand-accent to-brand-gold" aria-hidden="true"></div>
+                <h2 class="text-4xl md:text-6xl font-serif font-bold text-brand-goldLight mb-6" data-key="contact_us_title">Begin Your Journey</h2>
+                <p class="text-brand-goldLight/85 text-lg mb-10 max-w-2xl mx-auto" data-key="contact_consultation">Ready to embark on a spiritual pilgrimage? Connect with us directly to plan your sacred travel.</p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="https://wa.me/94773434351" target="_blank" rel="noopener" class="inline-flex justify-center items-center gap-3 px-10 py-5 rounded-full bg-[#25D366] text-white font-bold text-lg shadow-glow hover:-translate-y-1 transition-all">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8-1.343 0-2.621-.265-3.757-.744L3 20l.78-3.53C3.27 15.08 3 13.58 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path></svg>
+                        <span data-key="contact_whatsapp_btn">WhatsApp</span>
                     </a>
-                    <a href="tel:+94773434351"
-                        class="px-10 py-5 rounded-2xl bg-white border border-brand-maroon/10 text-brand-maroon font-bold text-lg hover:shadow-lg hover:-translate-y-1 transition-all flex items-center justify-center gap-3">
-                        <span>📞</span> Call Us
+                    <a href="tel:+94773434351" class="inline-flex justify-center items-center gap-3 px-10 py-5 rounded-full bg-white text-brand-maroon font-bold text-lg shadow hover:-translate-y-1 transition-all">
+                        <span aria-hidden="true">📞</span> <span data-key="contact_call_btn">Call Us</span>
                     </a>
                 </div>
-            </div>
-
-    <!-- Simple Footer -->
-            <div class="mt-16 text-gray-400 text-sm flex flex-col md:flex-row justify-center items-center gap-4">
-                <p data-key="footer_copyright">© 2024 Vishwaloka Vandana. <br class="md:hidden">All rights reserved.</p>
-                <div class="hidden md:block w-1 h-1 bg-gray-300 rounded-full"></div>
-                <a href="admin.html" class="hover:text-brand-maroon transition-colors" data-key="footer_admin">Admin Login</a>
             </div>
         </div>
     </section>
 
-    <!-- Booking Modal -->
+    <!-- Footer -->
+    <footer class="bg-brand-dark text-white/70 border-t-4 border-brand-gold">
+        <div class="max-w-7xl mx-auto px-4 py-14 flex flex-col items-center text-center gap-6">
+            <img src="logo.svg" alt="Vishwaloka Vandana logo" class="h-24 sm:h-28 w-auto max-w-[320px] object-contain" onerror="this.onerror=null;this.src='dest-varanasi.webp'">
+            <p class="font-serif text-xl text-brand-goldLight" data-key="logo_sub">Sacred Pilgrimage Services</p>
+            <nav class="flex flex-wrap justify-center gap-x-8 gap-y-3 text-sm font-semibold" aria-label="Footer">
+                <a href="#home" class="hover:text-brand-gold transition-colors" data-key="nav_overview">Home</a>
+                <a href="#destinations" class="hover:text-brand-gold transition-colors" data-key="nav_destinations">Destinations</a>
+                <a href="#tours" class="hover:text-brand-gold transition-colors" data-key="nav_tours">Tours</a>
+                <a href="#gallery" class="hover:text-brand-gold transition-colors" data-key="nav_gallery">Gallery</a>
+                <a href="#contact" class="hover:text-brand-gold transition-colors" data-key="nav_contact">Contact</a>
+            </nav>
+            <div class="flex flex-col sm:flex-row justify-center items-center gap-3 text-sm">
+                <p data-key="footer_copyright">© 2026 Vishwaloka Vandana. All rights reserved.</p>
+                <span class="hidden sm:block w-1 h-1 bg-brand-gold rounded-full" aria-hidden="true"></span>
+                <span>Website by Yasindu Tech</span>
+            </div>
+        </div>
+    </footer>
+
+<!-- Booking Modal -->
     <div id="booking-modal" class="fixed inset-0 z-[60] hidden">
         <!-- Backdrop -->
         <div class="absolute inset-0 bg-black/60 backdrop-blur-sm transition-opacity" onclick="closeBookingModal()"></div>
@@ -510,7 +578,7 @@
                 <svg class="w-6 h-6 md:w-8 md:h-8 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
             </button>
 
-            <img id="lightbox-image" src="" class="max-w-full max-h-[85vh] object-contain rounded-lg shadow-2xl transform transition-transform duration-300 scale-95 opacity-0" onclick="event.stopPropagation()">
+            <img id="lightbox-image" src="dest-varanasi.webp" alt="Vishwaloka Vandana gallery photo" onerror="this.onerror=null;this.src='logo.svg'" class="max-w-full max-h-[85vh] object-contain rounded-lg shadow-2xl transform transition-transform duration-300 scale-95 opacity-0" onclick="event.stopPropagation()">
             
             <!-- Counter -->
             <div class="absolute bottom-6 left-1/2 transform -translate-x-1/2 text-white/50 text-sm font-medium tracking-widest uppercase">
@@ -520,8 +588,9 @@
     </div>
 
     <!-- Scripts -->
+
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <script type="module">
+<script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
 import { getFirestore, collection, getDocs, orderBy, query } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 
@@ -667,8 +736,20 @@ const translations = {
         book_now: 'Inquire via WhatsApp',
 
         // Footer & Modal
-        footer_copyright: '© 2024 Vishwaloka Vandana. All rights reserved.',
-        footer_admin: 'Admin Login',
+        footer_copyright: '© 2026 Vishwaloka Vandana. All rights reserved.',
+        hero_subtitle: 'Journey beyond the physical. Experience the divine with comfort, guidance, and peace of mind.',
+        view_tours: 'Find Procession',
+        service_mindful_desc: 'Guided meditation & reflection',
+        service_luxury_desc: 'Best-in-class accommodations',
+        service_guidance_desc: 'Experts with local knowledge',
+        our_gallery: 'Visual Chronicle',
+        contact_us_title: 'Begin Your Journey',
+        contact_whatsapp_btn: 'WhatsApp',
+        contact_call_btn: 'Call Us',
+        tours_fallback_title: 'Vishwaloka Vandana Pilgrimage Tours',
+        tours_fallback_msg: 'Our latest tours are loading. Please check back shortly, or contact us on WhatsApp and we will gladly help you plan your journey.',
+        gallery_fallback_title: 'Vishwaloka Vandana Gallery',
+        gallery_fallback_msg: 'Gallery photos are loading. Please check back shortly, or contact us on WhatsApp.',
         booking_title: 'Book Your Journey',
         label_name: 'Full Name',
         label_age: 'Age',
@@ -681,7 +762,43 @@ const translations = {
         label_no: 'No',
         label_nic: 'ID Number (NIC)',
         label_dob: 'Birthday',
-        btn_proceed: 'Proceed to WhatsApp'
+        nav_destinations: 'Destinations',
+        scroll_down: 'Scroll to explore',
+        stat_founded_label: 'Founded',
+        stat_experience_value: 'A Decade+',
+        stat_experience_label: 'Of pilgrimage service',
+        stat_response_value: '24 hours',
+        stat_response_label: 'Response time',
+        destinations_title: 'Signature Destinations',
+        destinations_intro: 'Sacred places on our pilgrimage journeys',
+        dest_bodh: 'Bodh Gaya',
+        dest_bodh_sub: 'Mahabodhi Temple',
+        credit_bodh: 'Photo: Sumitsurai \u00b7 CC BY-SA 4.0',
+        dest_sarnath: 'Sarnath',
+        dest_sarnath_sub: 'Dhamek Stupa',
+        credit_sarnath: 'Photo: SpeakingArch \u00b7 CC BY-SA 4.0',
+        dest_kushinagar: 'Kushinagar',
+        credit_kushinagar: 'Photo: Prince Roy · CC BY 2.0',
+        dest_lumbini: 'Lumbini',
+        dest_lumbini_sub: 'Maya Devi Temple',
+        credit_lumbini: 'Photo: Rangan Datta Wiki \u00b7 CC BY-SA 4.0',
+        dest_varanasi: 'Varanasi',
+        dest_varanasi_sub: 'Ghats on the Ganges',
+        credit_varanasi: 'Photo: Vyacheslav Argenberg \u00b7 CC BY 4.0',
+        dest_pashupatinath: 'Pashupatinath',
+        dest_pashupatinath_sub: 'Kathmandu',
+        credit_pashupatinath: 'Photo: Bijay Chaurasia \u00b7 CC BY-SA 4.0',
+        dest_anuradhapura: 'Anuradhapura',
+        credit_anuradhapura: 'Photo: Nipuna Gamage · CC BY-SA 4.0',
+        btn_proceed: 'Proceed to WhatsApp',
+        story_title: 'Sacred Stories',
+        story_sub: 'Swipe to explore sacred places',
+        journey_title: 'Scroll the Journey',
+        journey_hint: 'Keep scrolling to continue the story',
+        j1_text: 'Begin where the Buddha attained enlightenment, beneath the Bodhi tree.',
+        j2_text: 'Walk where the first sermon was given, around the Dhamek Stupa.',
+        j3_text: 'Stand at Lumbini, the birthplace of the Buddha, by Maya Devi Temple.',
+        j4_text: 'Watch evening prayers by the Ganges ghats in Varanasi.'
     },
     si: {
         // Header & Navigation
@@ -805,7 +922,19 @@ const translations = {
 
         // Footer & Modal
         footer_copyright: '© 2026 විශ්වාලෝක වන්දනා. සියලුම හිමිකම් ඇවිරිණි.',
-        footer_admin: 'පරිපාලක පිවිසුම',
+        hero_subtitle: 'භෞතික ලෝකයෙන් ඔබ්බට ගමන් කරන්න. සුවපහසුව, මගපෙන්වීම සහ මානසික සාමය සමග දිව්‍යමය අත්දැකීමක් ලබන්න.',
+        view_tours: 'චාරිකා සොයා බලන්න',
+        service_mindful_desc: 'මගපෙන්වන භාවනාව සහ මෙනෙහි කිරීම',
+        service_luxury_desc: 'ඉහළම තත්වයේ නවාතැන් පහසුකම්',
+        service_guidance_desc: 'දේශීය දැනුම ඇති ප්‍රවීණ මගපෙන්වන්නන්',
+        our_gallery: 'ඡායාරූප දිනවර්තානය',
+        contact_us_title: 'ඔබේ ගමන ආරම්භ කරන්න',
+        contact_whatsapp_btn: 'WhatsApp',
+        contact_call_btn: 'අපට කතා කරන්න',
+        tours_fallback_title: 'විශ්වාලෝක වන්දනා චාරිකා',
+        tours_fallback_msg: 'අපගේ නවතම චාරිකා පූරණය වෙමින් පවතී. කරුණාකර මඳ වේලාවකින් නැවත බලන්න, නැතහොත් WhatsApp හරහා අප හා සම්බන්ධ වී ඔබේ ගමන සැලසුම් කරන්න.',
+        gallery_fallback_title: 'විශ්වාලෝක වන්දනා ප්‍රදර්ශනාගාරය',
+        gallery_fallback_msg: 'ප්‍රදර්ශනාගාර ඡායාරූප පූරණය වෙමින් පවතී. කරුණාකර මඳ වේලාවකින් නැවත බලන්න, නැතහොත් WhatsApp හරහා අප හා සම්බන්ධ වන්න.',
         booking_title: 'ඔබේ චාරිකාව වෙන්කරවා ගන්න',
         label_name: 'සම්පූර්ණ නම',
         label_age: 'වයස',
@@ -818,7 +947,43 @@ const translations = {
         label_no: 'නැත',
         label_nic: 'ජාතික හැඳුනුම්පත් අංකය',
         label_dob: 'උපන් දිනය',
-        btn_proceed: 'WhatsApp වෙත යොමු වන්න'
+        nav_destinations: 'ගමනාන්ත',
+        scroll_down: 'පහළට යන්න',
+        stat_founded_label: 'ආරම්භ කළ වර්ෂය',
+        stat_experience_value: 'දශකයකට වැඩි',
+        stat_experience_label: 'වන්දනා සේවා අත්දැකීම',
+        stat_response_value: 'පැය 24',
+        stat_response_label: 'ප්‍රතිචාර කාලය',
+        destinations_title: 'ප්‍රධාන වන්දනා ගමනාන්ත',
+        destinations_intro: 'අපගේ වන්දනා චාරිකාවල පූජනීය ස්ථාන',
+        dest_bodh: 'බෝධ ගයා',
+        dest_bodh_sub: 'මහාබෝධි විහාරය',
+        credit_bodh: 'Photo: Sumitsurai \u00b7 CC BY-SA 4.0',
+        dest_sarnath: 'සාර්නාත්',
+        dest_sarnath_sub: 'ධමේක් ස්තූපය',
+        credit_sarnath: 'Photo: SpeakingArch \u00b7 CC BY-SA 4.0',
+        dest_kushinagar: 'කුෂිනගර්',
+        credit_kushinagar: 'Photo: Prince Roy · CC BY 2.0',
+        dest_lumbini: 'ලුම්බිනී',
+        dest_lumbini_sub: 'මායා දේවී විහාරය',
+        credit_lumbini: 'Photo: Rangan Datta Wiki \u00b7 CC BY-SA 4.0',
+        dest_varanasi: 'වාරාණසි',
+        dest_varanasi_sub: 'ගංගා තීරය',
+        credit_varanasi: 'Photo: Vyacheslav Argenberg \u00b7 CC BY 4.0',
+        dest_pashupatinath: 'පශුපතිනාත්',
+        dest_pashupatinath_sub: 'කත්මණ්ඩු',
+        credit_pashupatinath: 'Photo: Bijay Chaurasia \u00b7 CC BY-SA 4.0',
+        dest_anuradhapura: 'අනුරාධපුරය',
+        credit_anuradhapura: 'Photo: Nipuna Gamage · CC BY-SA 4.0',
+        btn_proceed: 'WhatsApp වෙත යොමු වන්න',
+        story_title: 'පූජනීය කතා',
+        story_sub: 'පූජනීය ස්ථාන බැලීමට ස්වයිප් කරන්න',
+        journey_title: 'චාරිකා කතාව',
+        journey_hint: 'පහළට ගියම කතාව ඉදිරියට යයි',
+        j1_text: 'බෝධි වෘක්ෂය යට බුදුන් වහන්සේ සම්බුද්ධත්වයට පත් ස්ථානයේ සිට අරඹන්න.',
+        j2_text: 'ධමේක් ස්තූපය වටා, පළමු ධර්ම දේශනය කළ ස්ථානයේ ඇවිදින්න.',
+        j3_text: 'මායා දේවී විහාරය අසල, බුදුන් වහන්සේගේ උපන් බිම ලුම්බිනියේ සිටගන්න.',
+        j4_text: 'වාරාණසියේ ගංගා තීරයේ සන්ධ්‍යා පූජාවන් නරඹන්න.'
     }
 };
 
@@ -828,8 +993,9 @@ let currentLang = 'si';
 
 // Language Selection Logic
 window.selectLanguage = (lang) => {
+    lang = (lang === 'en' || lang === 'si') ? lang : 'si';
     currentLang = lang;
-    localStorage.setItem('preferredLang', lang);
+    try { localStorage.setItem('preferredLang', lang); } catch (e) { /* storage unavailable (e.g. blocked) - language still applies for this visit */ }
     applyLanguage(lang);
 };
 
@@ -922,9 +1088,12 @@ const applyLanguage = (lang) => {
         body.classList.add('font-sans');
     }
 
-    // Update labels in Navbar
-    const label = document.getElementById('current-lang-label');
-    if (label) label.innerText = lang.toUpperCase();
+    // Update labels in Navbar (hero toggle id is current-lang-display)
+    document.documentElement.lang = lang;
+    ['current-lang-label', 'current-lang-display'].forEach((id) => {
+        const label = document.getElementById(id);
+        if (label) label.innerText = lang.toUpperCase();
+    });
 
     document.querySelectorAll('[data-key]').forEach(el => {
         const key = el.getAttribute('data-key');
@@ -938,13 +1107,67 @@ const applyLanguage = (lang) => {
     document.querySelectorAll('.book-btn-text').forEach(el => {
         el.innerText = btnText;
     });
+
+    // If a fallback card is showing, re-render it in the newly selected language
+    if (window.__toursFallbackShown && typeof renderToursFallback === 'function') renderToursFallback();
+    if (window.__galleryFallbackShown && typeof renderGalleryFallback === 'function') renderGalleryFallback();
 };
+
+// Inline onerror handlers (tour/album cards) need the fallback reachable from window scope
+window.fallbackImage = fallbackImage;
 
 // Custom Formatter for Price
 const formatPrice = (price) => {
     if (!price) return 'Contact for Price';
     return new Intl.NumberFormat('si-LK', { style: 'currency', currency: 'LKR', maximumFractionDigits: 0 }).format(price);
 };
+
+// Friendly local fallback (local assets only) if Firestore is empty/error/offline/blocked/hangs
+function withTimeout(promise, ms) {
+    return Promise.race([
+        promise,
+        new Promise((_, reject) => setTimeout(() => reject(new Error('Firestore request timed out')), ms))
+    ]);
+}
+
+function renderToursFallback() {
+    const container = document.getElementById('tours-container');
+    if (!container) return;
+    const t = translations[currentLang] || translations.en;
+    window.__toursFallbackShown = true;
+    container.innerHTML = `
+        <div class="col-span-full grid grid-cols-1 md:grid-cols-2 gap-8 items-center bg-white rounded-[2rem] p-4 shadow-lg">
+            <div class="relative h-64 w-full overflow-hidden rounded-[1.5rem] bg-gray-100">
+                <img src="hero-bodh-gaya.webp" alt="Vishwaloka Vandana pilgrimage tour" class="w-full h-full object-cover" onerror="this.onerror=null;this.src='logo.svg'">
+            </div>
+            <div class="p-4 text-center md:text-left">
+                <h3 class="text-2xl font-serif font-bold text-brand-maroon mb-3">${t.tours_fallback_title}</h3>
+                <p class="text-gray-600 mb-6">${t.tours_fallback_msg}</p>
+                <a href="https://wa.me/94773434351" target="_blank" rel="noopener" class="inline-flex px-8 py-4 rounded-xl bg-[#25D366] text-white font-bold hover:-translate-y-1 transition-all">${t.book_now}</a>
+            </div>
+        </div>`;
+}
+
+function renderGalleryFallback() {
+    const container = document.getElementById('gallery-container');
+    if (!container) return;
+    const t = translations[currentLang] || translations.en;
+    window.__galleryFallbackShown = true;
+    container.classList.remove('columns-1', 'md:columns-2', 'lg:columns-4', 'space-y-6');
+    container.classList.add('grid', 'grid-cols-1', 'md:grid-cols-2', 'lg:grid-cols-3');
+    container.innerHTML = `
+        <div class="relative rounded-[2.5rem] overflow-hidden border border-white/10">
+            <img src="dest-varanasi.webp" alt="Vishwaloka Vandana pilgrimage gallery" class="w-full h-72 object-cover" onerror="this.onerror=null;this.src='logo.svg'">
+            <div class="absolute inset-0 bg-gradient-to-t from-brand-maroon/90 via-transparent to-transparent"></div>
+            <div class="absolute bottom-0 left-0 right-0 p-8">
+                <h3 class="text-2xl font-serif font-bold text-white mb-2">${t.gallery_fallback_title}</h3>
+                <p class="text-white/80 text-sm">${t.gallery_fallback_msg}</p>
+            </div>
+        </div>
+        <div class="relative rounded-[2.5rem] overflow-hidden border border-white/10 bg-white/5 flex items-center justify-center min-h-[18rem]">
+            <img src="logo.svg" alt="Vishwaloka Vandana logo" class="h-28 w-28 object-contain p-6" onerror="this.onerror=null;this.src='dest-varanasi.webp'">
+        </div>`;
+}
 
 // Fetch Tours from Firestore
 async function fetchTours() {
@@ -953,7 +1176,7 @@ async function fetchTours() {
 
     try {
         const q = query(collection(db, "tours"), orderBy("created_at", "desc"));
-        const querySnapshot = await getDocs(q);
+        const querySnapshot = await withTimeout(getDocs(q), 10000);
 
         const tours = [];
         querySnapshot.forEach((doc) => {
@@ -961,23 +1184,18 @@ async function fetchTours() {
         });
 
         if (tours.length === 0) {
-            container.innerHTML = `
-                <div class="col-span-full flex flex-col items-center justify-center py-20 text-center animate-pulse">
-                    <div class="w-16 h-16 bg-brand-sand rounded-full flex items-center justify-center mb-4">
-                        <span class="text-3xl">🧘</span>
-                    </div>
-                    <p class="text-brand-gray font-medium">නව චාරිකා සැලසුම් කරමින් පවතී. මඳ වේලාවකින් නැවත බලන්න.</p>
-                </div>`;
+            renderToursFallback();
             return;
         }
+        window.__toursLoaded = true;
 
         container.innerHTML = tours.map((tour, index) => `
             <div class="group relative bg-white rounded-[2rem] p-3 shadow-lg hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 h-full flex flex-col" data-aos="fade-up" data-aos-delay="${index * 100}">
                 <!-- Image Wrapper -->
                 <div class="relative h-64 w-full overflow-hidden rounded-[1.5rem] bg-gray-100">
-                    <img src="${tour.image_url}" alt="${tour.title}" 
-                        class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700" 
-                        onerror="this.src=fallbackImage">
+                    <img src="${tour.image_url || 'dest-varanasi.webp'}" alt="${(tour.title || 'Vishwaloka Vandana tour').replace(/"/g, '&quot;')}"
+                        class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700"
+                        onerror="this.onerror=null;this.src=window.fallbackImage || 'dest-varanasi.webp'">
                     
                     <!-- Overlay Gradient -->
                     <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-60"></div>
@@ -1009,7 +1227,7 @@ async function fetchTours() {
 
     } catch (error) {
         console.error('Error fetching tours:', error);
-        container.innerHTML = '<p class="text-center col-span-full text-red-400">Unable to load tours.</p>';
+        renderToursFallback();
     }
 
     // Apply translations
@@ -1025,7 +1243,7 @@ async function fetchAlbums() {
 
     try {
         const q = query(collection(db, "albums"), orderBy("created_at", "desc"));
-        const querySnapshot = await getDocs(q);
+        const querySnapshot = await withTimeout(getDocs(q), 10000);
 
         const albums = [];
         querySnapshot.forEach((doc) => {
@@ -1035,21 +1253,23 @@ async function fetchAlbums() {
         });
 
         if (albums.length === 0) {
-            container.innerHTML = '<p class="text-center text-white/50 col-span-full py-10">Coming soon...</p>';
+            renderGalleryFallback();
             return;
         }
+        window.__galleryLoaded = true;
 
         // Change layout class for Albums (Grid instead of Columns)
         container.classList.remove('columns-1', 'md:columns-2', 'lg:columns-4');
         container.classList.add('grid', 'grid-cols-1', 'md:grid-cols-2', 'lg:grid-cols-3');
 
         container.innerHTML = albums.map((album, index) => {
-            const cover = (album.images && album.images.length > 0) ? album.images[0] : 'images/logo.svg';
+            const cover = (album.images && album.images.length > 0 && album.images[0]) ? album.images[0] : 'logo.svg';
             const count = album.images ? album.images.length : 0;
             
             return `
             <div onclick="openAlbumModal('${album.id}')" class="group relative aspect-[4/3] rounded-[2.5rem] overflow-hidden cursor-pointer shadow-lg hover:shadow-glow transition-all duration-500 transform hover:-translate-y-2 border border-white/10" data-aos="fade-up" data-aos-delay="${index * 100}">
-                <img src="${cover}" alt="${album.title}" 
+                <img src="${cover}" alt="${(album.title || 'Vishwaloka Vandana album').replace(/"/g, '&quot;')}"
+                    onerror="this.onerror=null;this.src='dest-varanasi.webp'"
                     class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-1000 brightness-90 group-hover:brightness-100">
                 
                 <div class="absolute inset-0 bg-gradient-to-t from-brand-maroon/90 via-transparent to-transparent opacity-80 group-hover:opacity-100 transition-opacity"></div>
@@ -1069,6 +1289,7 @@ async function fetchAlbums() {
 
     } catch (error) {
         console.error('Error fetching albums:', error);
+        renderGalleryFallback();
     }
 }
 
@@ -1095,7 +1316,7 @@ window.openAlbumModal = (albumId) => {
             
             grid.innerHTML = album.images.map((url, index) => `
                 <div onclick="openLightbox(${index})" class="break-inside-avoid mb-6 rounded-2xl overflow-hidden shadow-lg border border-white/10 group relative cursor-pointer">
-                    <img src="${url}" class="w-full h-auto object-cover transform group-hover:scale-105 transition-transform duration-700" loading="lazy">
+                    <img src="${url}" alt="${(album.title || 'Vishwaloka Vandana photo').replace(/"/g, '&quot;')}" onerror="this.onerror=null;this.src='dest-varanasi.webp'" class="w-full h-auto object-cover transform group-hover:scale-105 transition-transform duration-700" loading="lazy">
                     <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
                         <svg class="w-8 h-8 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-500 transform translate-y-4 group-hover:translate-y-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"></path></svg>
                     </div>
@@ -1192,43 +1413,148 @@ document.addEventListener('keydown', (e) => {
 
 // Init
 document.addEventListener('DOMContentLoaded', () => {
-    // Check for saved language
-    const savedLang = localStorage.getItem('preferredLang') || 'si';
+    // Check for saved language (invalid/missing storage falls back to Sinhala, as before)
+    let savedLang = 'si';
+    try { savedLang = localStorage.getItem('preferredLang') || 'si'; } catch (e) { /* keep default */ }
     selectLanguage(savedLang);
 
     fetchTours();
     fetchAlbums();
 });
 </script>
-    <script>
-        // Init AOS
-        AOS.init({
-            once: true,
-            duration: 1000,
-            offset: 50
-        });
+<script>
+        // Init AOS (guarded so a blocked CDN cannot break the language toggle below)
+        if (window.AOS) {
+            AOS.init({
+                once: true,
+                duration: 1000,
+                offset: 50
+            });
+        }
+
+        function savedLangOrDefault() {
+            try { return localStorage.getItem('preferredLang') || 'si'; } catch (e) { return 'si'; }
+        }
 
         // Lang Toggle (Helper)
         function toggleLanguage() {
             if (window.toggleMobileLang) window.toggleMobileLang();
-            const lang = localStorage.getItem('preferredLang') || 'en';
+            const lang = savedLangOrDefault();
             const display = document.getElementById('current-lang-display');
             if (display) display.innerText = lang.toUpperCase();
         }
 
         // Init Lang Display
         document.addEventListener('DOMContentLoaded', () => {
-            const lang = localStorage.getItem('preferredLang') || 'en';
+            const lang = savedLangOrDefault();
             const display = document.getElementById('current-lang-display');
             if (display) display.innerText = lang.toUpperCase();
         });
+
+        
+        function toggleMobileMenu(btn) {
+            var m = document.getElementById('mobile-menu');
+            if (!m) return;
+            var nowHidden = m.classList.toggle('hidden');
+            if (btn) btn.setAttribute('aria-expanded', String(!nowHidden));
+        }
+
+        function closeMobileMenu() {
+            var m = document.getElementById('mobile-menu');
+            if (m) m.classList.add('hidden');
+            var b = document.getElementById('mobile-menu-btn') || document.querySelector('button[aria-controls="mobile-menu"]');
+            if (b) b.setAttribute('aria-expanded', 'false');
+        }
+
+        // Any tap/click on a link inside the mobile menu closes it (capture phase, runs
+        // before smooth-scroll/default handling; only ever hides, never toggles).
+        document.addEventListener('click', function (e) {
+            var link = (e.target && e.target.closest) ? e.target.closest('#mobile-menu a') : null;
+            if (link) closeMobileMenu();
+        }, true);
+
+// Hero image slider: crossfade every 4.5s, dots clickable, pauses on hover, respects reduced motion
+        (function () {
+            var slides = Array.prototype.slice.call(document.querySelectorAll('.hero-slide'));
+            var dots = Array.prototype.slice.call(document.querySelectorAll('.slider-dot'));
+            if (!slides.length) return;
+            var cur = 0, timer = null;
+            function go(n) {
+                cur = ((n % slides.length) + slides.length) % slides.length;
+                slides.forEach(function (s, i) { s.classList.toggle('active', i === cur); });
+                dots.forEach(function (d, i) { d.classList.toggle('active', i === cur); });
+            }
+            function restart() {
+                if (timer) clearInterval(timer);
+                if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                    timer = setInterval(function () { go(cur + 1); }, 4500);
+                }
+            }
+            window.goHero = function (n) { go(n); restart(); };
+            go(0); restart();
+            var hero = document.getElementById('home');
+            if (hero) {
+                hero.addEventListener('mouseenter', function () { if (timer) clearInterval(timer); });
+                hero.addEventListener('mouseleave', restart);
+            }
+        })();
+
+// Scroll storytelling: scroll position scrubs slides/captions like a video (pinned stage)
+        (function () {
+            var sec = document.getElementById('journey');
+            if (!sec) return;
+            var slides = Array.prototype.slice.call(sec.querySelectorAll('.journey-slide'));
+            var caps = Array.prototype.slice.call(sec.querySelectorAll('.journey-caption'));
+            var dots = Array.prototype.slice.call(sec.querySelectorAll('.journey-dot'));
+            var bar = document.getElementById('journey-progress');
+            var counter = document.getElementById('journey-counter');
+            var stage = sec.querySelector('.journey-stage');
+            var cur = -1, ticking = false;
+            function pad(n) { return ('0' + n).slice(-2); }
+            function setActive(i) {
+                if (i === cur) return;
+                cur = i;
+                slides.forEach(function (s, k) { s.classList.toggle('active', k === i); });
+                caps.forEach(function (c, k) { c.classList.toggle('active', k === i); });
+                dots.forEach(function (d, k) { d.classList.toggle('active', k === i); });
+                if (counter) counter.textContent = pad(i + 1) + ' / ' + pad(slides.length);
+            }
+            function update() {
+                ticking = false;
+                var rect = sec.getBoundingClientRect();
+                var travel = sec.offsetHeight - (stage ? stage.offsetHeight : window.innerHeight);
+                var p = travel > 0 ? Math.min(1, Math.max(0, -rect.top / travel)) : 0;
+                if (bar) bar.style.width = (p * 100).toFixed(1) + '%';
+                setActive(Math.min(slides.length - 1, Math.floor(p * slides.length)));
+            }
+            function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+            window.goJourney = function (i) {
+                var travel = sec.offsetHeight - (stage ? stage.offsetHeight : window.innerHeight);
+                var y = window.scrollY + sec.getBoundingClientRect().top + (travel * (i + 0.5) / slides.length);
+                window.scrollTo({ top: y, behavior: 'smooth' });
+            };
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                // CSS shows every slide/caption stacked; no scrub animation.
+                if (bar) bar.style.width = '100%';
+                return;
+            }
+            window.addEventListener('scroll', onScroll, { passive: true });
+            window.addEventListener('resize', onScroll);
+            update();
+        })();
+
+// Safety net: if the Firebase module/CDN never loads, never leave blank sections/spinner.
+        setTimeout(() => {
+            const tours = document.getElementById('tours-container');
+            if (tours && !window.__toursLoaded && !window.__toursFallbackShown && tours.querySelector('.animate-spin')) {
+                tours.innerHTML = '<div class="col-span-full grid grid-cols-1 md:grid-cols-2 gap-8 items-center bg-white rounded-[2rem] p-4 shadow-lg"><img src="hero-bodh-gaya.webp" alt="Vishwaloka Vandana pilgrimage tour" class="w-full h-64 object-cover rounded-[1.5rem]" onerror="this.onerror=null;this.src=\'logo.svg\'"><div class="p-4 text-center md:text-left"><h3 class="text-2xl font-serif font-bold text-brand-maroon mb-3">Vishwaloka Vandana Pilgrimage Tours</h3><p class="text-gray-600 mb-6">Our latest tours are loading. Please check back shortly, or contact us on WhatsApp. · නවතම චාරිකා පූරණය වෙමින් පවතී. කරුණාකර මඳ වේලාවකින් නැවත බලන්න, නැතහොත් WhatsApp හරහා අප හා සම්බන්ධ වන්න.</p><a href="https://wa.me/94773434351" target="_blank" rel="noopener" class="inline-flex px-8 py-4 rounded-xl bg-[#25D366] text-white font-bold">WhatsApp</a></div></div>';
+            }
+            const gallery = document.getElementById('gallery-container');
+            if (gallery && !window.__galleryLoaded && !window.__galleryFallbackShown && gallery.textContent.indexOf('Loading gallery') !== -1) {
+                gallery.innerHTML = '<div class="rounded-[2rem] overflow-hidden border border-white/10"><img src="dest-varanasi.webp" alt="Vishwaloka Vandana pilgrimage gallery" class="w-full h-64 object-cover" onerror="this.onerror=null;this.src=\'logo.svg\'"><p class="p-6 text-center text-white/80">Gallery photos are loading. Please check back shortly. · ප්‍රදර්ශනාගාර ඡායාරූප පූරණය වෙමින් පවතී. කරුණාකර මඳ වේලාවකින් නැවත බලන්න.</p></div>';
+            }
+        }, 12000);
     </script>
 </body>
 
-
 </html>
-
-
-
-
-
